@@ -930,6 +930,8 @@
             it.alternatives && it.alternatives.length ? "\nAlternatives: " + it.alternatives.join(", ") : ""
           }`;
           stCell = `<span data-tip="${esc(tip)}" title="${esc(tip)}">${makeBadge(it.status)}</span>`;
+        } else if (k === "projection") {
+          stCell = `<span class="null-val">read from the symbol</span>`;
         } else {
           stCell = makeBadge("not printed");
         }

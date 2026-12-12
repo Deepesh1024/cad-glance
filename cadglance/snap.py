@@ -15,7 +15,9 @@ from .text import norm
 
 TITLE_FIELDS_NOT_PRINTED = {"projection"}  # answered from a symbol, not a printed string
 _NUM = re.compile(r"\d+(?:\.\d+)?")
-_CALLOUT = re.compile(r"THRU|Ø|⌀|∅|\bM\d|CBORE|C'BORE|CSK|DEEP|TAP|↧|⌴|⌵|\d+\s*[Xx]\s", re.I)
+# a metric thread is "M4" or "M4x0.7", not a code such as "M61:" or "031-CPP-01-M61-MRW"
+_CALLOUT = re.compile(r"THRU|Ø|⌀|∅|(?<![\w-])M\d+(?:\.\d+)?(?:\s*[xX×]\s*\d+(?:\.\d+)?)?(?![\w:-])|CBORE|C'BORE|CSK|"
+                      r"DEEP|TAP|↧|⌴|⌵|\d+\s*[Xx]\s", re.I)
 
 
 _SYMBOLS = "Ø±"  # many CAD PDFs draw these as shapes, so they are missing from the PDF's text
@@ -159,5 +161,14 @@ def possibly_missed(kind, pred, index):
     """Callout-like lines on the sheet that the callouts answer does not contain."""
     if kind != "read_callouts" or not isinstance(pred, list):
         return []
-    got = {_bare(s) for s in pred if isinstance(s, str)}
-    return [t.text for t in index.lines if _CALLOUT.search(t.text) and _bare(t.text) not in got]
+    def core(s):  # without a leading hole count such as "3X", which the sheet often prints apart
+        n = _bare(s)
+        m = _COUNT.match(n)
+        return m.group(2) if m else n
+
+    got = {core(s) for s in pred if isinstance(s, str)}
+    out = []
+    for t in index.lines:
+        if _CALLOUT.search(t.text) and core(t.text) not in got and t.text not in out:
+            out.append(t.text)
+    return out
