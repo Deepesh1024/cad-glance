@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADGlance</title>
+<style>
+  :root {
+    --bg: #f6f8fa;
+    --surface: #ffffff;
+    --surface-subtle: #f3f5f7;
+    --border: #d0d7de;
+    --border-subtle: #e5e8ec;
+    --text: #1f2328;
+    --muted: #59636e;
+    --accent: #0969da;
+    --accent-hover: #0757b5;
+    --c-confirmed: #1f883d;
+    --c-corrected: #bf8700;
+    --c-danger: #cf222e;
+    --c-not-printed: #6e7781;
+    --c-missed: #8250df;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .wrap {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 20px 24px 40px;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  .controls {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: minmax(240px, 1.1fr) minmax(300px, 1.4fr) auto;
+    gap: 14px 20px;
+    align-items: center;
+  }
+
+  .dropzone {
+    border: 1.5px dashed var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    min-height: 68px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .dropzone:hover,
+  .dropzone.drag {
+    border-color: var(--accent);
+    background: #eef5ff;
+  }
+
+  .dropzone .dz-main {
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .dropzone .dz-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+    font-family: var(--mono);
+  }
+
+  .questions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(150px, 1fr));
+    gap: 6px 14px;
+  }
+
+  .q-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .q-item input { margin: 0; accent-color: var(--accent); cursor: pointer; }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+  }
+
+  .action-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .toggle input { margin: 0; accent-color: var(--accent); cursor: pointer; }
+
+  .page-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .page-wrap input {
+    width: 60px;
+    padding: 4px 7px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text);
+    background: var(--surface);
+  }
+
+  button.primary {
+    background: var(--accent);
+    color: #ffffff;
+    border: 1px solid rgba(27, 31, 36, 0.15);
+    border-radius: 6px;
+    padding: 7px 18px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+  button.primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding: 9px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .legend-item strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(320px, 46%) 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .sheet-pane {
+    position: sticky;
+    top: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--surface-subtle);
+  }
+
+  .sheet-head .fname {
+    font-family: var(--mono);
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sheet-body {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef1f4;
+    padding: 10px;
+  }
+
+  .sheet-body img {
+    max-width: 100%;
+    max-height: calc(100vh - 140px);
+    object-fit: contain;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(31, 35, 40, 0.12);
+    cursor: zoom-in;
+    display: block;
+  }
+
+  .sheet-placeholder {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    padding: 36px 20px;
+  }
+
+  .results-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .summary-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 14px;
+  }
+
+  .summary-counts {
+    font-weight: 600;
+    font-size: 13.5px;
+    font-family: var(--mono);
+  }
+
+  .unchecked-note {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .inline-notice {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .inline-notice.err {
+    border-color: rgba(207, 34, 46, 0.4);
+    color: var(--c-danger);
+    background: #fff5f5;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .card-title {
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .card-meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .spinner {
+    width: 13px;
+    height: 13px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: inline-block;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .waiting-body {
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .chip {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    padding: 4px 9px;
+    border-radius: 5px;
+    border: 1px solid;
+    cursor: default;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .chip.st-confirmed {
+    color: var(--c-confirmed);
+    border-color: rgba(31, 136, 61, 0.35);
+    background: rgba(31, 136, 61, 0.08);
+  }
+
+  .chip.st-corrected {
+    color: #8a6100;
+    border-color: rgba(191, 135, 0, 0.45);
+    background: rgba(191, 135, 0, 0.1);
+  }
+
+  .chip.st-ambiguous,
+  .chip.st-unverified {
+    color: var(--c-danger);
+    border-color: rgba(207, 34, 46, 0.38);
+    background: rgba(207, 34, 46, 0.08);
+  }
+
+  .chip.st-not-printed,
+  .chip.st-unchecked {
+    color: var(--text);
+    border-color: var(--border);
+    background: var(--surface-subtle);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: top;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  th {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    background: var(--surface-subtle);
+  }
+
+  .mono { font-family: var(--mono); }
+
+  .null-val {
+    color: var(--c-not-printed);
+    font-style: italic;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+
+  .badge.st-confirmed,
+  .badge.st-on-sheet {
+    color: var(--c-confirmed);
+    border-color: rgba(31, 136, 61, 0.35);
+    background: rgba(31, 136, 61, 0.08);
+  }
+
+  .badge.st-corrected {
+    color: #8a6100;
+    border-color: rgba(191, 135, 0, 0.45);
+    background: rgba(191, 135, 0, 0.1);
+  }
+
+  .badge.st-ambiguous,
+  .badge.st-unverified {
+    color: var(--c-danger);
+    border-color: rgba(207, 34, 46, 0.38);
+    background: rgba(207, 34, 46, 0.08);
+  }
+
+  .badge.st-not-printed {
+    color: var(--c-not-printed);
+    border-color: rgba(110, 119, 129, 0.35);
+    background: rgba(110, 119, 129, 0.08);
+  }
+
+  .val-with-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .missed-box {
+    margin-top: 12px;
+    padding: 9px 11px;
+    border-radius: 5px;
+    border: 1px solid rgba(130, 80, 223, 0.35);
+    background: rgba(130, 80, 223, 0.06);
+  }
+
+  .missed-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--c-missed);
+    margin-bottom: 5px;
+  }
+
+  .missed-list {
+    margin: 0;
+    padding-left: 18px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--c-missed);
+  }
+
+  .missed-list li { margin: 2px 0; }
+
+  .card-error {
+    color: var(--c-danger);
+    background: #fff5f5;
+    border: 1px solid rgba(207, 34, 46, 0.3);
+    border-radius: 5px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  details.raw {
+    margin-top: 10px;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 7px;
+  }
+
+  details.raw summary {
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--muted);
+    user-select: none;
+  }
+
+  details.raw pre {
+    margin: 7px 0 0;
+    padding: 8px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 5px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 220px;
+    overflow: auto;
+  }
+
+  .sub-section {
+    margin-top: 10px;
+  }
+
+  .sub-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .empty-note {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .tooltip {
+    position: fixed;
+    z-index: 1000;
+    background: #1f2328;
+    color: #ffffff;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.45;
+    padding: 7px 10px;
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    pointer-events: none;
+    max-width: 340px;
+    white-space: pre-wrap;
+    display: none;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    background: rgba(16, 20, 24, 0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    cursor: zoom-out;
+  }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox img {
+    max-width: 96vw;
+    max-height: 94vh;
+    background: #ffffff;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    object-fit: contain;
+  }
+
+  .lightbox.zoom-100 {
+    overflow: auto;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .lightbox.zoom-100 img {
+    max-width: none;
+    max-height: none;
+  }
+
+  .lightbox-hint {
+    position: fixed;
+    top: 14px;
+    right: 18px;
+    background: rgba(31, 35, 40, 0.85);
+    color: #ffffff;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    pointer-events: none;
+  }
+
+  @media (max-width: 920px) {
+    .controls { grid-template-columns: 1fr; }
+    .actions { align-items: flex-start; }
+    .action-row { justify-content: flex-start; }
+    .workspace { grid-template-columns: 1fr; }
+    .sheet-pane { position: static; }
+    .questions { grid-template-columns: repeat(2, minmax(140px, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>CADGlance</h1>
+    <p>Drop a drawing. Get the quote inputs. Every printed value checked against the sheet.</p>
+  </header>
+
+  <section class="controls">
+    <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose or drop a drawing file">
+      <div class="dz-main" id="dz-main">Drop drawing here or click to choose</div>
+      <div class="dz-sub" id="dz-sub">PDF (best), PNG, JPG</div>
+      <input id="file-input" type="file" accept=".pdf,.png,.jpg,.jpeg" hidden>
+    </div>
+
+    <div class="questions" id="questions">
+      <label class="q-item"><input type="checkbox" value="read_title" checked> Title block and notes</label>
+      <label class="q-item"><input type="checkbox" value="read_dims" checked> Dimensions</label>
+      <label class="q-item"><input type="checkbox" value="read_callouts" checked> Hole and thread callouts</label>
+      <label class="q-item"><input type="checkbox" value="extract_holes"> Holes</label>
+      <label class="q-item"><input type="checkbox" value="extract_envelope" checked> Stock size</label>
+      <label class="q-item"><input type="checkbox" value="extract_profile"> Shaft profile</label>
+    </div>
+
+    <div class="actions">
+      <div class="action-row">
+        <label class="toggle"><input type="checkbox" id="check-toggle" checked> Check against the PDF text</label>
+        <label class="page-wrap">Page <input type="number" id="page-input" min="1" value="1"></label>
+      </div>
+      <button class="primary" id="read-btn" type="button">Read</button>
+    </div>
+  </section>
+
+  <div class="legend" aria-label="Status legend">
+    <span class="legend-item"><span class="dot" style="background:var(--c-confirmed)"></span><strong>confirmed</strong> printed on the sheet</span>
+    <span class="legend-item"><span class="dot" style="background:var(--c-corrected)"></span><strong>corrected</strong> replaced by the sheet's string</span>
+    <span class="legend-item"><span class="dot" style="background:var(--c-danger)"></span><strong>ambiguous</strong> several close strings on the sheet</span>
+    <span class="legend-item"><span class="dot" style="background:var(--c-danger)"></span><strong>unverified</strong> not found on the sheet</span>
+    <span class="legend-item"><span class="dot" style="background:var(--c-not-printed)"></span><strong>not printed</strong> may be derived or converted</span>
+    <span class="legend-item"><span class="dot" style="background:var(--c-missed)"></span><strong>possibly missed</strong> on the sheet, not in the answer</span>
+  </div>
+
+  <div id="global-msg" class="inline-notice" style="display:none; margin-bottom:14px;"></div>
+
+  <main class="workspace">
+    <aside class="sheet-pane">
+      <div class="sheet-head">
+        <span class="fname" id="sheet-name">No sheet loaded</span>
+        <span id="sheet-meta"></span>
+      </div>
+      <div class="sheet-body" id="sheet-body">
+        <div class="sheet-placeholder">Drop a PDF, PNG, or JPG above and click Read.</div>
+      </div>
+    </aside>
+
+    <section class="results-pane" id="results-pane">
+      <div id="summary-bar" class="summary-bar" style="display:none;">
+        <span class="summary-counts" id="summary-counts"></span>
+        <span class="unchecked-note" id="unchecked-note" style="display:none;"></span>
+      </div>
+      <div id="cards"></div>
+    </section>
+  </main>
+</div>
+
+<div id="tooltip" class="tooltip"></div>
+<div id="lightbox" class="lightbox" role="dialog" aria-label="Zoomed drawing view">
+  <img id="lightbox-img" alt="Zoomed drawing sheet">
+  <div class="lightbox-hint">Click to close (Esc)</div>
+</div>
+
+<script>
+(function () {
+  const LABELS = {
+    read_title: "Title block and notes",
+    read_dims: "Dimensions",
+    read_callouts: "Hole and thread callouts",
+    extract_holes: "Holes",
+    extract_envelope: "Stock size",
+    extract_profile: "Shaft profile",
+  };
+
+  const TITLE_ORDER = [
+    "title", "drawing_no", "revision", "material", "finish",
+    "general_tolerance", "scale", "mass", "roughness", "projection",
+  ];
+
+  const NEEDS_CHECK = new Set(["corrected", "ambiguous", "unverified", "not printed"]);
+
+  const dropzone = document.getElementById("dropzone");
+  const fileInput = document.getElementById("file-input");
+  const dzMain = document.getElementById("dz-main");
+  const dzSub = document.getElementById("dz-sub");
+  const checkToggle = document.getElementById("check-toggle");
+  const pageInput = document.getElementById("page-input");
+  const readBtn = document.getElementById("read-btn");
+  const sheetName = document.getElementById("sheet-name");
+  const sheetMeta = document.getElementById("sheet-meta");
+  const sheetBody = document.getElementById("sheet-body");
+  const summaryBar = document.getElementById("summary-bar");
+  const summaryCounts = document.getElementById("summary-counts");
+  const uncheckedNote = document.getElementById("unchecked-note");
+  const cardsEl = document.getElementById("cards");
+  const globalMsg = document.getElementById("global-msg");
+  const tooltip = document.getElementById("tooltip");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+
+  let selectedFile = null;
+  let running = false;
+
+  function esc(v) {
+    return String(v)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function statusClass(st) {
+    return "st-" + String(st).replace(/\s+/g, "-");
+  }
+
+  function formatSize(bytes) {
+    if (bytes < 1024) return bytes + " B";
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+  }
+
+  function setFile(file) {
+    if (!file) return;
+    selectedFile = file;
+    dzMain.textContent = file.name;
+    dzSub.textContent = formatSize(file.size) + " — click or drop to replace";
+    sheetName.textContent = file.name;
+    sheetMeta.textContent = "";
+    globalMsg.style.display = "none";
+  }
+
+  dropzone.addEventListener("click", () => fileInput.click());
+  dropzone.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
+
+  fileInput.addEventListener("change", () => {
+    if (fileInput.files && fileInput.files[0]) setFile(fileInput.files[0]);
+  });
+
+  dropzone.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dropzone.classList.add("drag");
+  });
+  dropzone.addEventListener("dragleave", () => dropzone.classList.remove("drag"));
+  dropzone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropzone.classList.remove("drag");
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+      setFile(e.dataTransfer.files[0]);
+    }
+  });
+
+  function showTooltip(el, text) {
+    tooltip.textContent = text;
+    tooltip.style.display = "block";
+    const r = el.getBoundingClientRect();
+    const tw = tooltip.offsetWidth;
+    const th = tooltip.offsetHeight;
+    let left = r.left;
+    if (left + tw > window.innerWidth - 10) left = window.innerWidth - tw - 10;
+    if (left < 10) left = 10;
+    let top = r.top - th - 6;
+    if (top < 10) top = r.bottom + 6;
+    tooltip.style.left = left + "px";
+    tooltip.style.top = top + "px";
+  }
+
+  function hideTooltip() {
+    tooltip.style.display = "none";
+  }
+
+  document.addEventListener("mouseover", (e) => {
+    const chip = e.target.closest("[data-tip]");
+    if (chip) showTooltip(chip, chip.getAttribute("data-tip"));
+  });
+  document.addEventListener("mouseout", (e) => {
+    const chip = e.target.closest("[data-tip]");
+    if (chip) hideTooltip();
+  });
+
+  lightbox.addEventListener("click", () => {
+    lightbox.classList.remove("open", "zoom-100");
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") lightbox.classList.remove("open", "zoom-100");
+  });
+
+  function setSheetImage(dataUrl, pages, pageNum) {
+    const img = document.createElement("img");
+    img.src = dataUrl;
+    img.alt = selectedFile ? selectedFile.name : "Drawing sheet";
+    img.title = "Click to zoom";
+    img.addEventListener("click", () => {
+      lightboxImg.src = dataUrl;
+      lightbox.classList.add("open");
+    });
+    sheetBody.innerHTML = "";
+    sheetBody.appendChild(img);
+    sheetMeta.textContent = "page " + pageNum + " of " + pages;
+  }
+
+  function makeBadge(status) {
+    if (!status) return "";
+    return `<span class="badge ${statusClass(status)}">${esc(status)}</span>`;
+  }
+
+  function renderChips(data) {
+    const list = Array.isArray(data.answer) ? data.answer : [];
+    if (!list.length) return `<div class="empty-note">None returned.</div>`;
+
+    const byIndex = new Map();
+    for (const it of (data.items || [])) {
+      byIndex.set(it.field, it);
+    }
+
+    const parts = ['<div class="chips">'];
+    list.forEach((val, idx) => {
+      const it = byIndex.get(idx);
+      const st = it ? it.status : (data.checked ? "unverified" : "unchecked");
+      let tipLines = [];
+      if (it) {
+        tipLines.push("Model: " + (it.model ?? ""));
+        tipLines.push("Sheet: " + (it.sheet ? it.sheet : "none"));
+        if (it.alternatives && it.alternatives.length) {
+          tipLines.push("Alternatives: " + it.alternatives.join(", "));
+        }
+      } else {
+        tipLines.push("Value: " + (typeof val === "object" ? JSON.stringify(val) : val));
+        if (!data.checked) tipLines.push("Unchecked");
+      }
+      const tip = tipLines.join("\n");
+      const text = typeof val === "object" && val !== null ? JSON.stringify(val) : String(val);
+      parts.push(
+        `<span class="chip ${statusClass(st)}" data-tip="${esc(tip)}" title="${esc(tip)}">${esc(text)}</span>`
+      );
+    });
+    parts.push("</div>");
+
+    if (data.question === "read_callouts" && Array.isArray(data.missed) && data.missed.length) {
+      parts.push('<div class="missed-box"><div class="missed-title">Possibly missed</div><ul class="missed-list">');
+      for (const line of data.missed) {
+        parts.push(`<li>${esc(line)}</li>`);
+      }
+      parts.push("</ul></div>");
+    }
+    return parts.join("");
+  }
+
+  function renderTitle(data) {
+    const ans = data.answer;
+    if (!ans || typeof ans !== "object" || Array.isArray(ans)) {
+      return `<div class="empty-note">No title block object returned.</div>`;
+    }
+    const byField = new Map();
+    for (const it of (data.items || [])) {
+      byField.set(it.field, it);
+    }
+    const keys = [];
+    for (const k of TITLE_ORDER) {
+      if (Object.prototype.hasOwnProperty.call(ans, k)) keys.push(k);
+    }
+    for (const k of Object.keys(ans)) {
+      if (!keys.includes(k)) keys.push(k);
+    }
+    const rows = keys.map((k) => {
+      const v = ans[k];
+      const it = byField.get(k);
+      if (v === null || v === undefined) {
+        return `<tr><td class="mono">${esc(k)}</td><td class="null-val">not on drawing</td><td></td></tr>`;
+      }
+      let stCell = "";
+      if (data.checked) {
+        if (it) {
+          const tip = `Model: ${it.model ?? ""}\nSheet: ${it.sheet || "none"}${
+            it.alternatives && it.alternatives.length ? "\nAlternatives: " + it.alternatives.join(", ") : ""
+          }`;
+          stCell = `<span data-tip="${esc(tip)}" title="${esc(tip)}">${makeBadge(it.status)}</span>`;
+        } else {
+          stCell = makeBadge("not printed");
+        }
+      }
+      return `<tr><td class="mono">${esc(k)}</td><td class="mono">${esc(v)}</td><td>${stCell}</td></tr>`;
+    });
+    return `<table><thead><tr><th>Field</th><th>Value</th><th>Status</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+  }
+
+  function itemMap(data) {
+    const m = new Map();
+    for (const it of (data.items || [])) m.set(it.field, it);
+    return m;
+  }
+
+  function valWithTag(val, path, byPath) {
+    if (val === null || val === undefined) return `<span class="null-val">null</span>`;
+    const it = byPath.get(path);
+    const valHtml = `<span class="mono">${esc(val)}</span>`;
+    if (!it) return valHtml;
+    return `<span class="val-with-tag">${valHtml}${makeBadge(it.status)}</span>`;
+  }
+
+  function renderEnvelope(data) {
+    const ans = data.answer;
+    if (!ans || typeof ans !== "object" || Array.isArray(ans)) {
+      return `<div class="empty-note">No stock size object returned.</div>`;
+    }
+    const byPath = itemMap(data);
+    const rows = Object.entries(ans).map(([k, v]) => {
+      return `<tr><td class="mono">${esc(k)}</td><td>${valWithTag(v, k, byPath)}</td></tr>`;
+    });
+    return `<table><thead><tr><th>Dimension</th><th>Value</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+  }
+
+  function renderHoles(data) {
+    const list = Array.isArray(data.answer) ? data.answer : [];
+    if (!list.length) return `<div class="empty-note">No hole groups returned.</div>`;
+    const byPath = itemMap(data);
+    const cols = ["kind", "count", "dia", "thread", "depth", "cbore_dia", "cbore_depth", "csk_dia", "fit", "pcd"];
+    const activeCols = cols.filter((c) => list.some((row) => row && row[c] !== null && row[c] !== undefined));
+    for (const row of list) {
+      if (row && typeof row === "object") {
+        for (const k of Object.keys(row)) {
+          if (!activeCols.includes(k)) activeCols.push(k);
+        }
+      }
+    }
+    const head = activeCols.map((c) => `<th>${esc(c)}</th>`).join("");
+    const body = list.map((row, i) => {
+      const tds = activeCols.map((c) => {
+        const v = row ? row[c] : null;
+        return `<td>${valWithTag(v, `[${i}].${c}`, byPath)}</td>`;
+      }).join("");
+      return `<tr>${tds}</tr>`;
+    }).join("");
+    return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+  }
+
+  function renderProfile(data) {
+    const ans = data.answer;
+    if (!ans || typeof ans !== "object" || Array.isArray(ans)) {
+      return `<div class="empty-note">No shaft profile object returned.</div>`;
+    }
+    const byPath = itemMap(data);
+    const parts = [];
+    const segs = Array.isArray(ans.segments) ? ans.segments : [];
+    if (segs.length) {
+      parts.push('<div class="sub-label">Segments (left to right)</div>');
+      const rows = segs.map((seg, i) => {
+        const dia = valWithTag(seg.dia, `segments[${i}].dia`, byPath);
+        const len = valWithTag(seg.length, `segments[${i}].length`, byPath);
+        const tol = seg.tol === null || seg.tol === undefined
+          ? `<span class="null-val">null</span>`
+          : `<span class="mono">${esc(seg.tol)}</span>`;
+        return `<tr><td class="mono">${i + 1}</td><td>${dia}</td><td>${len}</td><td>${tol}</td></tr>`;
+      }).join("");
+      parts.push(`<table><thead><tr><th>#</th><th>dia</th><th>length</th><th>tol</th></tr></thead><tbody>${rows}</tbody></table>`);
+    } else {
+      parts.push('<div class="empty-note">No segments returned.</div>');
+    }
+
+    for (const key of ["thread", "groove", "cross_hole"]) {
+      const obj = ans[key];
+      if (obj && typeof obj === "object") {
+        parts.push(`<div class="sub-section"><div class="sub-label">${esc(key)}</div>`);
+        const rows = Object.entries(obj).map(([k, v]) => {
+          return `<tr><td class="mono">${esc(k)}</td><td>${valWithTag(v, `${key}.${k}`, byPath)}</td></tr>`;
+        }).join("");
+        parts.push(`<table><tbody>${rows}</tbody></table></div>`);
+      }
+    }
+    return parts.join("");
+  }
+
+  function renderCardBody(kind, data) {
+    if (data.error) {
+      return `<div class="card-error">${esc(data.error)}</div>`;
+    }
+    if (kind === "read_dims" || kind === "read_callouts") return renderChips(data);
+    if (kind === "read_title") return renderTitle(data);
+    if (kind === "extract_envelope") return renderEnvelope(data);
+    if (kind === "extract_holes") return renderHoles(data);
+    if (kind === "extract_profile") return renderProfile(data);
+    return `<pre class="mono">${esc(JSON.stringify(data.answer, null, 2))}</pre>`;
+  }
+
+  function updateSummary(completedResults) {
+    if (!completedResults.length) {
+      summaryBar.style.display = "none";
+      return;
+    }
+    let confirmed = 0;
+    let toCheck = 0;
+    let anyChecked = false;
+    let noPdfText = false;
+
+    for (const r of completedResults) {
+      if (r.text_source && r.text_source !== "pdf") noPdfText = true;
+      if (r.checked) anyChecked = true;
+      for (const it of (r.items || [])) {
+        if (it.status === "confirmed" || it.status === "on sheet") confirmed += 1;
+        else if (NEEDS_CHECK.has(it.status)) toCheck += 1;
+      }
+      if (Array.isArray(r.missed)) toCheck += r.missed.length;
+    }
+
+    summaryBar.style.display = "flex";
+    if (anyChecked) {
+      summaryCounts.textContent = `${confirmed} values confirmed, ${toCheck} to check`;
+      summaryCounts.style.display = "inline";
+    } else {
+      summaryCounts.style.display = "none";
+    }
+
+    if (noPdfText) {
+      uncheckedNote.textContent = "No PDF text on this sheet, so answers are shown unchecked.";
+      uncheckedNote.style.display = "inline";
+    } else if (!anyChecked) {
+      uncheckedNote.textContent = "PDF text check is off; answers are shown unchecked.";
+      uncheckedNote.style.display = "inline";
+    } else {
+      uncheckedNote.style.display = "none";
+    }
+  }
+
+  function createWaitingCard(kind) {
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-head">
+        <span class="card-title">${esc(LABELS[kind] || kind)}</span>
+        <span class="card-meta"><span class="spinner" aria-label="Loading"></span></span>
+      </div>
+      <div class="card-body">
+        <div class="waiting-body">Waiting for response...</div>
+      </div>
+    `;
+    return card;
+  }
+
+  function fillCardSuccess(card, kind, data) {
+    const meta = card.querySelector(".card-meta");
+    meta.textContent = Number(data.seconds || 0).toFixed(1) + " s";
+    const body = card.querySelector(".card-body");
+    const rawText = data.raw ? String(data.raw) : "(empty)";
+    body.innerHTML = renderCardBody(kind, data) +
+      `<details class="raw"><summary>raw model reply</summary><pre>${esc(rawText)}</pre></details>`;
+  }
+
+  function fillCardError(card, message) {
+    const meta = card.querySelector(".card-meta");
+    meta.textContent = "error";
+    const body = card.querySelector(".card-body");
+    body.innerHTML = `<div class="card-error">${esc(message)}</div>`;
+  }
+
+  async function runRead() {
+    if (running) return;
+    globalMsg.style.display = "none";
+
+    if (!selectedFile) {
+      globalMsg.textContent = "Choose or drop a PDF, PNG, or JPG drawing first.";
+      globalMsg.className = "inline-notice err";
+      globalMsg.style.display = "block";
+      return;
+    }
+
+    const ticked = Array.from(document.querySelectorAll('#questions input[type="checkbox"]:checked'))
+      .map((el) => el.value);
+    if (!ticked.length) {
+      globalMsg.textContent = "Tick at least one question.";
+      globalMsg.className = "inline-notice err";
+      globalMsg.style.display = "block";
+      return;
+    }
+
+    const page = Math.max(1, parseInt(pageInput.value, 10) || 1);
+    pageInput.value = String(page);
+    const check = checkToggle.checked ? "1" : "0";
+
+    running = true;
+    readBtn.disabled = true;
+    cardsEl.innerHTML = "";
+    summaryBar.style.display = "none";
+    sheetBody.innerHTML = `<div class="sheet-placeholder">Loading sheet...</div>`;
+
+    const cardMap = new Map();
+    for (const q of ticked) {
+      const card = createWaitingCard(q);
+      cardMap.set(q, card);
+      cardsEl.appendChild(card);
+    }
+
+    const completed = [];
+    let gotImage = false;
+
+    try {
+      for (let i = 0; i < ticked.length; i++) {
+        const q = ticked[i];
+        const card = cardMap.get(q);
+        const params = new URLSearchParams({
+          name: selectedFile.name,
+          page: String(page),
+          q: q,
+          check: check,
+          image: gotImage ? "0" : "1",
+        });
+
+        try {
+          const res = await fetch("/read?" + params.toString(), {
+            method: "POST",
+            body: selectedFile,
+          });
+          if (!res.ok) {
+            const errText = (await res.text()).trim() || `Request failed (${res.status})`;
+            fillCardError(card, errText);
+            if (!gotImage && i === 0) {
+              sheetBody.innerHTML = `<div class="sheet-placeholder">Preview unavailable.</div>`;
+            }
+            continue;
+          }
+          const data = await res.json();
+          if (data.image && !gotImage) {
+            setSheetImage(data.image, data.pages || 1, page);
+            gotImage = true;
+          }
+          fillCardSuccess(card, q, data);
+          completed.push(data);
+          updateSummary(completed);
+        } catch (err) {
+          fillCardError(card, "Network error while contacting CADGlance server.");
+          if (!gotImage && i === 0) {
+            sheetBody.innerHTML = `<div class="sheet-placeholder">Preview unavailable.</div>`;
+          }
+        }
+      }
+    } finally {
+      running = false;
+      readBtn.disabled = false;
+    }
+  }
+
+  readBtn.addEventListener("click", runRead);
+})();
+</script>
+</body>
+</html>
