@@ -1,0 +1,131 @@
+{
+ "family": "shaft",
+ "projection": "third",
+ "title": {
+  "title": "GUIDE PIN",
+  "drawing_no": "DB-2935-02",
+  "revision": "A",
+  "material": "11SMnPb30",
+  "finish": "ZINC PLATED Fe/Zn 8",
+  "general_tolerance": "ISO 2768-f",
+  "mass": "0.40 kg",
+  "roughness": "Ra 0.8",
+  "scale": "1:1"
+ },
+ "dims": [
+  "30",
+  "Ø35",
+  "15",
+  "Ø20 g6",
+  "55",
+  "Ø12 g6",
+  "60",
+  "160",
+  "15",
+  "4",
+  "84",
+  "36"
+ ],
+ "callouts": [
+  "M24x2-6g",
+  "GROOVE Ø17",
+  "Ø3 THRU",
+  "2X C1.5"
+ ],
+ "holes": [
+  {
+   "kind": "plain",
+   "count": 1,
+   "dia": 3,
+   "thread": null,
+   "depth": "THRU",
+   "cbore_dia": null,
+   "cbore_depth": null,
+   "csk_dia": null,
+   "fit": null,
+   "pcd": null
+  }
+ ],
+ "envelope": {
+  "type": "turned",
+  "length": 160,
+  "max_dia": 35
+ },
+ "profile": {
+  "segments": [
+   {
+    "dia": 24,
+    "length": 30,
+    "tol": null
+   },
+   {
+    "dia": 35,
+    "length": 15,
+    "tol": null
+   },
+   {
+    "dia": 20,
+    "length": 55,
+    "tol": "g6"
+   },
+   {
+    "dia": 12,
+    "length": 60,
+    "tol": "g6"
+   }
+  ],
+  "thread": {
+   "size": "M24x2",
+   "length": 15,
+   "end": "left"
+  },
+  "groove": {
+   "width": 4,
+   "dia": 17,
+   "x": 84.0
+  },
+  "cross_hole": {
+   "dia": 3,
+   "x": 36.0
+  }
+ },
+ "holes_3d": [],
+ "params": {
+  "dias": [
+   24,
+   35,
+   20,
+   12
+  ],
+  "lens": [
+   30,
+   15,
+   55,
+   60
+  ],
+  "chamfer": 1.5,
+  "tols": [
+   null,
+   null,
+   "g6",
+   "g6"
+  ],
+  "thread": [
+   0,
+   "M24x2",
+   15
+  ],
+  "groove": [
+   2,
+   84.0,
+   4,
+   17
+  ],
+  "cross": [
+   1,
+   36.0,
+   3
+  ]
+ },
+ "volume_mm3": 51351.86
+}

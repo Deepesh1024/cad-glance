@@ -1,0 +1,99 @@
+{
+ "family": "shaft",
+ "projection": "first",
+ "title": {
+  "title": "SPINDLE",
+  "drawing_no": "CG-2003-01",
+  "revision": "C",
+  "material": "42CrMo4+QT",
+  "finish": "ZINC PLATED Fe/Zn 8",
+  "general_tolerance": "ISO 2768-m",
+  "mass": "0.048 kg",
+  "roughness": "Ra 1.6",
+  "scale": "5:1"
+ },
+ "dims": [
+  "25",
+  "Ø20 g6",
+  "15",
+  "40",
+  "25",
+  "33.5"
+ ],
+ "callouts": [
+  "M10x1-6g",
+  "Ø6 THRU",
+  "2X C1"
+ ],
+ "holes": [
+  {
+   "kind": "plain",
+   "count": 1,
+   "dia": 6,
+   "thread": null,
+   "depth": "THRU",
+   "cbore_dia": null,
+   "cbore_depth": null,
+   "csk_dia": null,
+   "fit": null,
+   "pcd": null
+  }
+ ],
+ "envelope": {
+  "type": "turned",
+  "length": 40,
+  "max_dia": 20
+ },
+ "profile": {
+  "segments": [
+   {
+    "dia": 10,
+    "length": 25,
+    "tol": null
+   },
+   {
+    "dia": 20,
+    "length": 15,
+    "tol": "g6"
+   }
+  ],
+  "thread": {
+   "size": "M10x1",
+   "length": 25,
+   "end": "left"
+  },
+  "groove": null,
+  "cross_hole": {
+   "dia": 6,
+   "x": 33.5
+  }
+ },
+ "holes_3d": [],
+ "params": {
+  "dias": [
+   10,
+   20
+  ],
+  "lens": [
+   25,
+   15
+  ],
+  "chamfer": 1,
+  "tols": [
+   null,
+   "g6"
+  ],
+  "thread": [
+   0,
+   "M10x1",
+   25
+  ],
+  "groove": null,
+  "cross": [
+   1,
+   33.5,
+   6
+  ]
+ },
+ "volume_mm3": 6071.79
+}

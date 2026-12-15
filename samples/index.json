@@ -1,0 +1,160 @@
+{
+ "source": "DimBench-RFQ generator (github.com/Deepesh1024/DimBench-RL), seeds from 47000000; not in the benchmark",
+ "samples": [
+  {
+   "id": "block-1",
+   "family": "block",
+   "title": "SPACER BLOCK",
+   "material": "EN AW-5083 H111",
+   "drawing_no": "MC-7637-33",
+   "envelope": {
+    "type": "prismatic",
+    "length": 95,
+    "width": 45,
+    "height": 25
+   },
+   "files": [
+    "model.step",
+    "model.stl",
+    "drawing.pdf",
+    "drawing.png",
+    "answer_key.json"
+   ]
+  },
+  {
+   "id": "block-2",
+   "family": "block",
+   "title": "MOUNTING PLATE",
+   "material": "C45E",
+   "drawing_no": "RFQ-1140-45",
+   "envelope": {
+    "type": "prismatic",
+    "length": 135,
+    "width": 120,
+    "height": 30
+   },
+   "files": [
+    "model.step",
+    "model.stl",
+    "drawing.pdf",
+    "drawing.png",
+    "answer_key.json"
+   ]
+  },
+  {
+   "id": "block-3",
+   "family": "block",
+   "title": "SPACER BLOCK",
+   "material": "S235JR",
+   "drawing_no": "MC-3167-34",
+   "envelope": {
+    "type": "prismatic",
+    "length": 100,
+    "width": 55,
+    "height": 15
+   },
+   "files": [
+    "model.step",
+    "model.stl",
+    "drawing.pdf",
+    "drawing.png",
+    "answer_key.json"
+   ]
+  },
+  {
+   "id": "shaft-1",
+   "family": "shaft",
+   "title": "SPINDLE",
+   "material": "42CrMo4+QT",
+   "drawing_no": "CG-2003-01",
+   "envelope": {
+    "type": "turned",
+    "length": 40,
+    "max_dia": 20
+   },
+   "files": [
+    "model.step",
+    "model.stl",
+    "drawing.pdf",
+    "drawing.png",
+    "answer_key.json"
+   ]
+  },
+  {
+   "id": "shaft-2",
+   "family": "shaft",
+   "title": "SPINDLE",
+   "material": "C45E",
+   "drawing_no": "CG-2006-01",
+   "envelope": {
+    "type": "turned",
+    "length": 75,
+    "max_dia": 20
+   },
+   "files": [
+    "model.step",
+    "model.stl",
+    "drawing.pdf",
+    "drawing.png",
+    "answer_key.json"
+   ]
+  },
+  {
+   "id": "shaft-3",
+   "family": "shaft",
+   "title": "GUIDE PIN",
+   "material": "11SMnPb30",
+   "drawing_no": "DB-2935-02",
+   "envelope": {
+    "type": "turned",
+    "length": 160,
+    "max_dia": 35
+   },
+   "files": [
+    "model.step",
+    "model.stl",
+    "drawing.pdf",
+    "drawing.png",
+    "answer_key.json"
+   ]
+  },
+  {
+   "id": "flange-1",
+   "family": "flange",
+   "title": "COVER FLANGE",
+   "material": "1.4305",
+   "drawing_no": "DB-7613-01",
+   "envelope": {
+    "type": "turned",
+    "length": 13,
+    "max_dia": 60
+   },
+   "files": [
+    "model.step",
+    "model.stl",
+    "drawing.pdf",
+    "drawing.png",
+    "answer_key.json"
+   ]
+  },
+  {
+   "id": "flange-2",
+   "family": "flange",
+   "title": "PUMP FLANGE",
+   "material": "11SMnPb30",
+   "drawing_no": "DB-6062-91",
+   "envelope": {
+    "type": "turned",
+    "length": 15,
+    "max_dia": 60
+   },
+   "files": [
+    "model.step",
+    "model.stl",
+    "drawing.pdf",
+    "drawing.png",
+    "answer_key.json"
+   ]
+  }
+ ]
+}

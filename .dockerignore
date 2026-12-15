@@ -1,0 +1,7 @@
+.venv
+web/node_modules
+web/dist
+workspace_data
+**/__pycache__
+**/._*
+.git

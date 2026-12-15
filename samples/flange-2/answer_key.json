@@ -1,0 +1,118 @@
+{
+ "family": "flange",
+ "projection": "first",
+ "title": {
+  "title": "PUMP FLANGE",
+  "drawing_no": "DB-6062-91",
+  "revision": "D",
+  "material": "11SMnPb30",
+  "finish": "BLACK OXIDE",
+  "general_tolerance": "ISO 2768-f",
+  "mass": null,
+  "roughness": "Ra 0.8",
+  "scale": "2:1"
+ },
+ "dims": [
+  "Ø60",
+  "10",
+  "Ø30",
+  "5"
+ ],
+ "callouts": [
+  "4X Ø6.6 THRU EQ SP",
+  "ON PCD Ø45",
+  "Ø20 THRU",
+  "C1.5"
+ ],
+ "holes": [
+  {
+   "kind": "plain",
+   "count": 4,
+   "dia": 6.6,
+   "thread": null,
+   "depth": "THRU",
+   "cbore_dia": null,
+   "cbore_depth": null,
+   "csk_dia": null,
+   "fit": null,
+   "pcd": 45
+  },
+  {
+   "kind": "plain",
+   "count": 1,
+   "dia": 20,
+   "thread": null,
+   "depth": "THRU",
+   "cbore_dia": null,
+   "cbore_depth": null,
+   "csk_dia": null,
+   "fit": null,
+   "pcd": null
+  }
+ ],
+ "envelope": {
+  "type": "turned",
+  "length": 15,
+  "max_dia": 60
+ },
+ "profile": null,
+ "holes_3d": [
+  {
+   "kind": "plain",
+   "centres": [
+    [
+     15.909903,
+     15.909903
+    ],
+    [
+     -15.909903,
+     15.909903
+    ],
+    [
+     -15.909903,
+     -15.909903
+    ],
+    [
+     15.909903,
+     -15.909903
+    ]
+   ],
+   "dia": 6.6,
+   "depth": null,
+   "thread": null,
+   "thread_depth": null,
+   "cbore": null,
+   "csink": null,
+   "fit": null,
+   "pcd": 45
+  },
+  {
+   "kind": "plain",
+   "centres": [
+    [
+     0,
+     0
+    ]
+   ],
+   "dia": 20,
+   "depth": null,
+   "thread": null,
+   "thread_depth": null,
+   "cbore": null,
+   "csink": null,
+   "fit": null,
+   "pcd": null
+  }
+ ],
+ "params": {
+  "D": 60,
+  "T": 10,
+  "hub": [
+   30,
+   5
+  ],
+  "chamfer": 1.5,
+  "start": 45.0
+ },
+ "volume_mm3": 25519.24
+}

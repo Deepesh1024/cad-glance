@@ -1,0 +1,99 @@
+{
+ "family": "shaft",
+ "projection": "first",
+ "title": {
+  "title": "SPINDLE",
+  "drawing_no": "CG-2006-01",
+  "revision": null,
+  "material": "C45E",
+  "finish": "NONE",
+  "general_tolerance": "ISO 2768-fH",
+  "mass": "0.15 kg",
+  "roughness": "Ra 0.8",
+  "scale": "2:1"
+ },
+ "dims": [
+  "45",
+  "Ø15 k6",
+  "30",
+  "75",
+  "20",
+  "63.5"
+ ],
+ "callouts": [
+  "M20x1.5-6g",
+  "Ø4 THRU",
+  "2X C0.5"
+ ],
+ "holes": [
+  {
+   "kind": "plain",
+   "count": 1,
+   "dia": 4,
+   "thread": null,
+   "depth": "THRU",
+   "cbore_dia": null,
+   "cbore_depth": null,
+   "csk_dia": null,
+   "fit": null,
+   "pcd": null
+  }
+ ],
+ "envelope": {
+  "type": "turned",
+  "length": 75,
+  "max_dia": 20
+ },
+ "profile": {
+  "segments": [
+   {
+    "dia": 20,
+    "length": 45,
+    "tol": null
+   },
+   {
+    "dia": 15,
+    "length": 30,
+    "tol": "k6"
+   }
+  ],
+  "thread": {
+   "size": "M20x1.5",
+   "length": 20,
+   "end": "left"
+  },
+  "groove": null,
+  "cross_hole": {
+   "dia": 4,
+   "x": 63.5
+  }
+ },
+ "holes_3d": [],
+ "params": {
+  "dias": [
+   20,
+   15
+  ],
+  "lens": [
+   45,
+   30
+  ],
+  "chamfer": 0.5,
+  "tols": [
+   null,
+   "k6"
+  ],
+  "thread": [
+   0,
+   "M20x1.5",
+   20
+  ],
+  "groove": null,
+  "cross": [
+   1,
+   63.5,
+   4
+  ]
+ },
+ "volume_mm3": 19238.32
+}

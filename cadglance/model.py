@@ -49,3 +49,36 @@ class FixedClient:
 
     def ask(self, image, kind):
         return self.replies.get(kind, "")
+
+
+# The six kinds as named in the hosted demo (huggingface.co/spaces/deep1024/dimbench-rl-demo), which asks the same
+# questions, word for word.
+SPACE = "deep1024/dimbench-rl-demo"
+SPACE_NAMES = {"read_title": "Title block and notes", "extract_holes": "Hole table", "extract_envelope": "Stock size",
+               "read_callouts": "Hole and thread callouts", "read_dims": "Dimensions",
+               "extract_profile": "Shaft profile (turned parts)"}
+
+
+class SpaceClient:
+    """The free hosted demo as the reader: no GPU of your own needed, a few seconds per question once it is warm.
+    The drawing image is sent to Hugging Face, so do not use it for confidential drawings."""
+
+    def __init__(self, space=SPACE, token=None):
+        from gradio_client import Client  # optional dependency
+        self.client = Client(space, token=token, verbose=False)
+
+    def ask(self, image, kind):
+        import os
+        import tempfile
+
+        from gradio_client import handle_file
+        fd, path = tempfile.mkstemp(suffix=".png")
+        os.close(fd)
+        try:
+            image.save(path)
+            answer, _ = self.client.predict(handle_file(path), None, SPACE_NAMES[kind], api_name="/run")
+        finally:
+            os.remove(path)
+        if isinstance(answer, dict) and set(answer) == {"raw_reply"}:
+            return str(answer["raw_reply"])
+        return "<answer>" + json.dumps(answer, ensure_ascii=False) + "</answer>"

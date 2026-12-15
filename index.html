@@ -640,6 +640,57 @@
     .sheet-pane { position: static; }
     .questions { grid-template-columns: repeat(2, minmax(140px, 1fr)); }
   }
+
+  /* Quote draft */
+  .quote { margin-top: 20px; }
+  .quote-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px;
+    border-top: 1px solid var(--border); padding-top: 16px; margin-bottom: 12px; }
+  .quote-head h2 { margin: 0; font-size: 17px; font-weight: 600; }
+  .quote-head p { margin: 0; color: var(--muted); font-size: 13px; max-width: 760px; }
+  .quote-inputs { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px;
+    display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: flex-start; margin-bottom: 12px; }
+  .quote-inputs label.f { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .quote-inputs select, .quote-inputs input[type=text], .quote-inputs input[type=number], .rates input, .save-row input {
+    font: inherit; font-size: 13px; padding: 5px 8px; border: 1px solid var(--border); border-radius: 5px;
+    background: var(--surface); color: var(--text); }
+  .treat { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .treat-list { display: flex; flex-wrap: wrap; gap: 4px 12px; font-weight: 400; color: var(--text); font-size: 13px; max-width: 520px; }
+  .treat-list label { display: inline-flex; gap: 5px; align-items: center; }
+  details.box { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 12px; }
+  details.box summary { cursor: pointer; font-weight: 600; font-size: 13.5px; }
+  details.box .hint { color: var(--muted); font-size: 12.5px; margin: 6px 0 8px; }
+  #q-rfq { width: 100%; min-height: 110px; font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--border);
+    border-radius: 5px; resize: vertical; }
+  .rates { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px 14px; margin-top: 8px; }
+  .rates label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
+  .rates input { width: 100%; }
+  .rates-actions { margin-top: 10px; display: flex; gap: 10px; align-items: center; font-size: 12.5px; color: var(--muted); }
+  button.small { font: inherit; font-size: 12.5px; padding: 4px 10px; border-radius: 5px; border: 1px solid var(--border);
+    background: var(--surface-subtle); cursor: pointer; }
+  button.small:hover { background: var(--border-subtle); }
+  .quote-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .quote-grid .wide { grid-column: 1 / -1; }
+  .lvl { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius: 4px; border: 1px solid; white-space: nowrap; }
+  .lvl-ask { color: var(--c-missed); border-color: rgba(130, 80, 223, 0.4); background: rgba(130, 80, 223, 0.07); }
+  .lvl-risk { color: var(--c-danger); border-color: rgba(207, 34, 46, 0.38); background: rgba(207, 34, 46, 0.08); }
+  .lvl-check { color: #8a6100; border-color: rgba(191, 135, 0, 0.45); background: rgba(191, 135, 0, 0.1); }
+  .finding { display: grid; grid-template-columns: 52px 1fr; gap: 3px 10px; padding: 7px 0; border-bottom: 1px solid var(--border-subtle); }
+  .finding:last-child { border-bottom: none; }
+  .finding .why { color: var(--muted); font-size: 12.5px; }
+  .src { font-family: var(--mono); font-size: 11.5px; color: var(--c-not-printed); }
+  .basis { color: var(--muted); font-size: 12px; }
+  td.num, th.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+  tr.basis-row td { padding-top: 0; border-bottom: 1px solid var(--border-subtle); }
+  tr.op-row td { border-bottom: none; }
+  .notes-list { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 12.5px; }
+  .stock-line { font-size: 13px; margin-bottom: 8px; }
+  .match { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border-subtle); }
+  .match:last-child { border-bottom: none; }
+  .match img { width: 96px; border: 1px solid var(--border-subtle); border-radius: 4px; background: #fff; }
+  .save-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .save-row input { flex: 1 1 180px; }
+  .fine { color: var(--muted); font-size: 12px; }
+  @media (max-width: 900px) { .quote-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -704,6 +755,47 @@
       <div id="cards"></div>
     </section>
   </main>
+
+  <section class="quote" id="quote" hidden>
+    <div class="quote-head">
+      <h2>Quote draft</h2>
+      <p>Worked out from the answers above. The rates are examples: set your own under <em>Shop rates</em>. This is a
+        draft for an estimator to check, not a price to send.</p>
+    </div>
+    <div class="quote-inputs">
+      <label class="f">Material
+        <select id="q-material"><option value="">From the drawing</option></select>
+      </label>
+      <label class="f">Quantities
+        <input type="text" id="q-qty" placeholder="1, 10, 100" size="16">
+        <span class="fine" id="q-qty-note" style="font-weight:400"></span>
+      </label>
+      <div class="treat">Outside processes
+        <div class="treat-list" id="q-treat"></div>
+      </div>
+    </div>
+    <details class="box" id="q-rfq-box">
+      <summary>RFQ text (optional)</summary>
+      <div class="hint">Paste the customer's email or RFQ form. Quantities, dates, certificates and treatments are pulled
+        out and compared with the drawing. It stays on this server and is not saved.</div>
+      <textarea id="q-rfq" placeholder="Please quote 50 / 200 pcs in 304 stainless, passivated, with a 3.1 material certificate. Delivery by 30 January."></textarea>
+    </details>
+    <details class="box" id="q-rates-box">
+      <summary>Shop rates</summary>
+      <div class="hint">Saved in this browser only. For every setting (cycle times, limits, outside processing), edit
+        <span class="mono">shop.json</span> next to <span class="mono">server.py</span>.</div>
+      <div class="rates" id="q-rates"></div>
+      <div class="rates-actions"><button class="small" type="button" id="q-rates-reset">Reset to the example rates</button>
+        <span id="q-rates-note"></span></div>
+    </details>
+    <div class="quote-grid">
+      <article class="card" id="q-checks"></article>
+      <article class="card" id="q-rfq-out"></article>
+      <article class="card wide" id="q-routing"></article>
+      <article class="card" id="q-breaks"></article>
+      <article class="card" id="q-similar"></article>
+    </div>
+  </section>
 </div>
 
 <div id="tooltip" class="tooltip"></div>
@@ -751,6 +843,8 @@
 
   let selectedFile = null;
   let running = false;
+  let lastResults = [];
+  let lastSheetUrl = null;
 
   function esc(v) {
     return String(v)
@@ -849,6 +943,7 @@
       lightboxImg.src = dataUrl;
       lightbox.classList.add("open");
     });
+    lastSheetUrl = dataUrl;
     sheetBody.innerHTML = "";
     sheetBody.appendChild(img);
     sheetMeta.textContent = "page " + pageNum + " of " + pages;
@@ -1192,10 +1287,317 @@
     } finally {
       running = false;
       readBtn.disabled = false;
+      lastResults = completed;
+      if (completed.length) analyze();
     }
   }
 
   readBtn.addEventListener("click", runRead);
+
+  /* ---------- Quote draft: checks, routing and cost, RFQ, similar parts ---------- */
+  const quoteEl = document.getElementById("quote");
+  const qMaterial = document.getElementById("q-material");
+  const qQty = document.getElementById("q-qty");
+  const qTreat = document.getElementById("q-treat");
+  const qRfq = document.getElementById("q-rfq");
+  const qRates = document.getElementById("q-rates");
+  const qChecks = document.getElementById("q-checks");
+  const qRfqOut = document.getElementById("q-rfq-out");
+  const qRouting = document.getElementById("q-routing");
+  const qBreaks = document.getElementById("q-breaks");
+  const qSimilar = document.getElementById("q-similar");
+  const RATES_KEY = "cadglance.rates.v1";
+  let shopInfo = null;
+  let treatTouched = false;
+  let qtyTouched = false;
+  let lastEstimate = null;
+  let analyzeTimer = null;
+
+  const MACHINES = {saw: "Saw", mill: "Mill", lathe: "Lathe", lathe_live_tool: "Lathe, live tools", grinder: "Grinder",
+                    bench: "Bench (deburr)", inspection: "Inspection"};
+
+  function money(v, cur) {
+    return (cur ? cur + " " : "") + Number(v).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  }
+
+  function savedRates() {
+    try { return JSON.parse(localStorage.getItem(RATES_KEY) || "{}"); } catch (e) { return {}; }
+  }
+
+  function buildRates() {
+    const s = shopInfo.shop;
+    const saved = savedRates();
+    const val = (k, d) => (saved[k] !== undefined ? saved[k] : d);
+    const fields = [["currency", "Currency", s.currency, "text"],
+                    ["scrap_rate", "Scrap allowance, %", s.scrap_rate * 100, "number"],
+                    ["margin", "Margin, %", s.margin * 100, "number"]];
+    for (const [m, label] of Object.entries(MACHINES)) {
+      fields.push(["rate." + m, label + ", per hour", s.machine_rate_per_hour[m], "number"]);
+    }
+    for (const [m, v] of Object.entries(s.materials)) {
+      fields.push(["price." + m, m.charAt(0).toUpperCase() + m.slice(1) + ", per kg", v.price_per_kg, "number"]);
+    }
+    qRates.innerHTML = fields.map(([k, label, d, type]) =>
+      `<label>${esc(label)}<input type="${type}" step="any" min="0" data-k="${esc(k)}" value="${esc(val(k, d))}"></label>`
+    ).join("");
+    const n = Object.keys(saved).length;
+    document.getElementById("q-rates-note").textContent = n ? `${n} of your own rate${n > 1 ? "s" : ""} in use.` : "Example rates in use.";
+  }
+
+  function rateOverrides() {
+    const o = {machine_rate_per_hour: {}, materials: {}};
+    const saved = {};
+    const s = shopInfo.shop;
+    for (const inp of qRates.querySelectorAll("input")) {
+      const k = inp.dataset.k;
+      const v = inp.type === "number" ? parseFloat(inp.value) : inp.value.trim();
+      if (inp.type === "number" && !(v >= 0)) continue;
+      if (k === "currency") { if (v && v !== s.currency) saved[k] = v; if (v) o.currency = v; }
+      else if (k === "scrap_rate" || k === "margin") {
+        if (Math.abs(v / 100 - s[k]) > 1e-9) saved[k] = v;
+        o[k] = v / 100;
+      } else if (k.startsWith("rate.")) {
+        const m = k.slice(5);
+        if (v !== s.machine_rate_per_hour[m]) saved[k] = v;
+        o.machine_rate_per_hour[m] = v;
+      } else if (k.startsWith("price.")) {
+        const m = k.slice(6);
+        if (v !== s.materials[m].price_per_kg) saved[k] = v;
+        o.materials[m] = {price_per_kg: v};
+      }
+    }
+    localStorage.setItem(RATES_KEY, JSON.stringify(saved));
+    const n = Object.keys(saved).length;
+    document.getElementById("q-rates-note").textContent = n ? `${n} of your own rate${n > 1 ? "s" : ""} in use.` : "Example rates in use.";
+    return o;
+  }
+
+  async function loadShop() {
+    try {
+      const res = await fetch("/shop");
+      shopInfo = await res.json();
+    } catch (e) {
+      return;
+    }
+    for (const m of shopInfo.materials) {
+      const o = document.createElement("option");
+      o.value = m; o.textContent = m.charAt(0).toUpperCase() + m.slice(1);
+      qMaterial.appendChild(o);
+    }
+    qQty.value = shopInfo.shop.quantities.join(", ");
+    qTreat.innerHTML = shopInfo.treatments.map((t) =>
+      `<label><input type="checkbox" value="${esc(t)}"> ${esc(t)}</label>`).join("");
+    buildRates();
+  }
+
+  function answersFromResults() {
+    const a = {};
+    for (const r of lastResults) if (r && r.question && r.answer !== undefined && r.answer !== null) a[r.question] = r.answer;
+    return a;
+  }
+
+  function scheduleAnalyze() {
+    clearTimeout(analyzeTimer);
+    analyzeTimer = setTimeout(analyze, 350);
+  }
+
+  async function analyze() {
+    if (!shopInfo || !lastResults.length) return;
+    quoteEl.hidden = false;
+    const qty = qQty.value.split(/[^0-9]+/).map((x) => parseInt(x, 10)).filter((x) => x > 0);
+    const body = {
+      answers: answersFromResults(),
+      material: qMaterial.value || null,
+      quantities: qtyTouched && qty.length ? qty : null,
+      shop: rateOverrides(),
+      rfq_text: qRfq.value,
+    };
+    if (treatTouched) {
+      body.treatments = Array.from(qTreat.querySelectorAll("input:checked")).map((x) => x.value);
+    }
+    let data;
+    try {
+      const res = await fetch("/analyze", {method: "POST", headers: {"Content-Type": "application/json"},
+                                           body: JSON.stringify(body)});
+      if (!res.ok) throw new Error((await res.text()) || res.status);
+      data = await res.json();
+    } catch (e) {
+      qRouting.innerHTML = `<div class="card-error">Could not work out the quote draft: ${esc(e.message)}</div>`;
+      return;
+    }
+    lastEstimate = data.estimate && !data.estimate.missing ? data.estimate : null;
+    if (!treatTouched && data.estimate && data.estimate.outside) {
+      const on = new Set(data.estimate.outside.map((o) => o.name));
+      for (const c of qTreat.querySelectorAll("input")) c.checked = on.has(c.value);
+    }
+    if (!qtyTouched && data.estimate && data.estimate.breaks) {
+      qQty.value = data.estimate.breaks.map((b) => b.qty).join(", ");
+    }
+    document.getElementById("q-qty-note").textContent = qtyTouched ? "set by you" :
+      data.quantities_from === "rfq" ? "from the RFQ" : "example";
+    renderChecks(data.checks || []);
+    renderRfqOut(data.rfq);
+    renderRouting(data.estimate || {});
+    renderBreaks(data.estimate || {});
+    renderSimilar(data.similar, shopInfo.library);
+  }
+
+  function head(title, meta) {
+    return `<div class="card-head"><span class="card-title">${esc(title)}</span><span class="card-meta">${meta || ""}</span></div>`;
+  }
+
+  function renderChecks(list) {
+    const n = {ask: 0, risk: 0, check: 0};
+    for (const f of list) n[f.level] += 1;
+    const meta = `${n.ask} to ask · ${n.risk} risk${n.risk === 1 ? "" : "s"} · ${n.check} to check`;
+    if (!list.length) {
+      qChecks.innerHTML = head("Manufacturability", meta) + `<div class="empty-note">Nothing flagged in what was read.
+        Features the model does not read (pockets, GD&T, sections) are not checked.</div>`;
+      return;
+    }
+    qChecks.innerHTML = head("Manufacturability", meta) + list.map((f) => `
+      <div class="finding"><span class="lvl lvl-${esc(f.level)}">${esc(f.level)}</span>
+        <div><div>${esc(f.finding)}</div><div class="why">${esc(f.why)}</div>
+        <div class="src">${esc(f.source)}</div></div></div>`).join("");
+  }
+
+  function renderRfqOut(r) {
+    if (!r) {
+      qRfqOut.innerHTML = head("RFQ") + `<div class="empty-note">Paste the RFQ text above to pull out quantities,
+        dates, certificates and treatments, and to compare them with the drawing.</div>`;
+      return;
+    }
+    const f = r.found;
+    const rows = [];
+    const row = (label, value, source) => rows.push(
+      `<tr><td>${esc(label)}</td><td>${esc(value)}${source ? `<div class="src">“${esc(source)}”</div>` : ""}</td></tr>`);
+    if (f.quantities && f.quantities.length) row("Quantities", f.quantities.join(", "), f.quantities_source);
+    if (f.annual) row("Annual", f.annual.value.toLocaleString(), f.annual.source);
+    if (f.material) row("Material", f.material.class + (f.material.grades && f.material.grades.length ? " (" + f.material.grades.join(", ") + ")" : ""), f.material.source);
+    for (const t of f.treatments || []) row("Treatment", t.value, t.source);
+    if (f.delivery) row("Delivery", f.delivery.value, f.delivery.source);
+    if (f.quote_due) row("Quote due", f.quote_due.value, f.quote_due.source);
+    for (const d of f.documents || []) row("Document", d.value, d.source);
+    if (f.incoterm) row("Incoterm", f.incoterm.value, f.incoterm.source);
+    if (f.packaging) row("Packaging", f.packaging.value, "");
+    const cmp = (r.compare || []).map((c) => `
+      <div class="finding"><span class="lvl lvl-${esc(c.level)}">${esc(c.level)}</span>
+        <div><div>${esc(c.finding)}</div><div class="why">${esc(c.why)}</div>
+        ${c.source ? `<div class="src">“${esc(c.source)}”</div>` : ""}</div></div>`).join("");
+    qRfqOut.innerHTML = head("RFQ", "pattern matching, check the sources") +
+      (rows.length ? `<table><tbody>${rows.join("")}</tbody></table>` : `<div class="empty-note">Nothing recognised in the text.</div>`) +
+      (cmp ? `<div class="sub-label" style="margin-top:10px">Against the drawing</div>${cmp}` : "");
+  }
+
+  function renderRouting(e) {
+    if (e.missing) {
+      qRouting.innerHTML = head("Routing and should-cost") +
+        `<div class="empty-note">Needs: ${e.missing.map(esc).join(" ")}</div>`;
+      return;
+    }
+    const cur = e.currency;
+    const rates = (shopInfo && shopInfo.shop.machine_rate_per_hour) || {};
+    const rows = e.routing.map((o) => `
+      <tr class="op-row"><td class="num">${o.op}</td><td>${esc(o.name)}</td><td>${esc(MACHINES[o.machine] || o.machine)}</td>
+        <td class="num">${o.setup_min.toFixed(1)}</td><td class="num">${o.cycle_min.toFixed(2)}</td>
+        <td class="src">${esc((o.from || []).join(", "))}</td></tr>
+      <tr class="basis-row"><td></td><td colspan="5" class="basis">${esc(o.basis)}</td></tr>`).join("");
+    const outside = (e.outside || []).map((o) =>
+      `<li>${esc(o.name)}: ${money(o.per_part, cur)} per part, minimum ${money(o.lot_minimum, cur)} per lot <span class="src">${esc(o.from)}</span></li>`).join("");
+    qRouting.innerHTML = head("Routing and should-cost",
+        `${e.part_type} · material time ×${e.time_factor} · ${e.setup_min} min setup · ${e.cycle_min} min per part`) +
+      `<div class="stock-line"><strong>Stock:</strong> ${esc(e.stock.shape)} ${esc(e.stock.size)} in ${esc(e.stock.material || e.stock.class)}
+        (${esc(e.stock.class)}), ${e.stock.mass_kg} kg, ${money(e.stock.cost, cur)} per part
+        <div class="basis">${esc(e.stock.basis)}. ${esc(e.stock.cost_basis)}.</div></div>
+      <table><thead><tr><th class="num">Op</th><th>Operation</th><th>Machine</th><th class="num">Setup, min</th>
+        <th class="num">Per part, min</th><th>From</th></tr></thead><tbody>${rows}</tbody></table>` +
+      (outside ? `<div class="sub-label" style="margin-top:10px">Outside processing</div><ul class="notes-list">${outside}</ul>` : "") +
+      (e.assumptions.length ? `<div class="sub-label" style="margin-top:10px">Assumed</div><ul class="notes-list">${e.assumptions.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "") +
+      `<div class="sub-label" style="margin-top:10px">Not included</div><ul class="notes-list">${e.not_included.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  }
+
+  function renderBreaks(e) {
+    if (e.missing || !e.breaks) {
+      qBreaks.innerHTML = head("Price breaks") + `<div class="empty-note">Needs the stock size.</div>`;
+      return;
+    }
+    const cur = e.currency;
+    const rows = e.breaks.map((b) => `<tr><td class="num">${b.qty.toLocaleString()}</td>
+      <td class="num">${money(b.material)}</td><td class="num">${money(b.machining)}</td><td class="num">${money(b.setup)}</td>
+      <td class="num">${money(b.outside)}</td><td class="num"><strong>${money(b.unit)}</strong></td>
+      <td class="num">${money(b.total)}</td><td class="num">${b.hours}</td></tr>`).join("");
+    qBreaks.innerHTML = head("Price breaks", `${esc(cur)} · ${e.margin ? "margin " + Math.round(e.margin * 100) + "%" : "should-cost, no margin"}`) +
+      `<table><thead><tr><th class="num">Qty</th><th class="num">Material</th><th class="num">Machining</th>
+        <th class="num">Setup</th><th class="num">Outside</th><th class="num">Per part</th><th class="num">Lot</th>
+        <th class="num">Hours</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="fine" style="margin-top:8px">Per part = material + machining + setup ÷ quantity + outside processing.
+        Machine time at your hourly rates; hours are for the whole lot.</div>`;
+  }
+
+  function thumbnail() {
+    return new Promise((resolve) => {
+      if (!lastSheetUrl) return resolve(null);
+      const img = new Image();
+      img.onload = () => {
+        const w = 320, h = Math.round(img.height * w / img.width);
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        resolve(c.toDataURL("image/jpeg", 0.7));
+      };
+      img.onerror = () => resolve(null);
+      img.src = lastSheetUrl;
+    });
+  }
+
+  function renderSimilar(list, enabled) {
+    if (!enabled) {
+      qSimilar.innerHTML = head("Similar past parts") + `<div class="empty-note">The parts library is off on this
+        server. Run CADGlance on your own machine to keep a library of the parts you quote.</div>`;
+      return;
+    }
+    const name = selectedFile ? selectedFile.name.replace(/\.[^.]+$/, "") : "part";
+    const matches = (list || []).map((m) => {
+      const unit = m.breaks && m.breaks.length ? m.breaks.map((b) => `${b.qty}: ${money(b.unit)}`).join(" · ") : "";
+      return `<div class="match">${m.thumbnail ? `<img src="${esc(m.thumbnail)}" alt="">` : "<div></div>"}
+        <div><strong>${esc(m.name)}</strong> <span class="fine">${esc(m.saved)} · ${Math.round(m.score * 100)}% alike</span>
+        <div class="why">${m.differences.length ? "Differs (saved vs this): " + esc(m.differences.join("; ")) : "Same in everything read."}</div>
+        ${unit ? `<div class="src">saved per-part: ${esc(unit)}</div>` : ""}
+        ${m.notes ? `<div class="fine">${esc(m.notes)}</div>` : ""}</div></div>`;
+    }).join("");
+    qSimilar.innerHTML = head("Similar past parts", "from your local library") +
+      `<div class="save-row"><input type="text" id="q-save-name" value="${esc(name)}" aria-label="Name to save under">
+        <input type="text" id="q-save-notes" placeholder="Notes (optional): customer, price quoted, won or lost">
+        <button class="small" type="button" id="q-save">Save to library</button><span class="fine" id="q-save-msg"></span></div>` +
+      (matches || `<div class="empty-note">No similar part in the library yet. Saved parts are matched on type, size,
+        holes, material and turned diameters.</div>`);
+    document.getElementById("q-save").addEventListener("click", async () => {
+      const msg = document.getElementById("q-save-msg");
+      msg.textContent = "Saving...";
+      try {
+        const res = await fetch("/library/save", {method: "POST", headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({name: document.getElementById("q-save-name").value, notes: document.getElementById("q-save-notes").value,
+                                answers: answersFromResults(), thumbnail: await thumbnail(), estimate: lastEstimate})});
+        if (!res.ok) throw new Error(await res.text());
+        msg.textContent = "Saved. It will be matched against the next drawings you read.";
+      } catch (e) {
+        msg.textContent = "Could not save: " + e.message;
+      }
+    });
+  }
+
+  qMaterial.addEventListener("change", scheduleAnalyze);
+  qQty.addEventListener("input", () => { qtyTouched = qQty.value.trim() !== ""; scheduleAnalyze(); });
+  qTreat.addEventListener("change", () => { treatTouched = true; scheduleAnalyze(); });
+  qRfq.addEventListener("input", scheduleAnalyze);
+  qRates.addEventListener("input", scheduleAnalyze);
+  document.getElementById("q-rates-reset").addEventListener("click", () => {
+    localStorage.removeItem(RATES_KEY);
+    buildRates();
+    scheduleAnalyze();
+  });
+  readBtn.addEventListener("click", () => { treatTouched = false; });
+  loadShop();
 })();
 </script>
 </body>

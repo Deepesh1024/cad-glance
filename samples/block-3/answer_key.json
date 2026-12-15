@@ -1,0 +1,125 @@
+{
+ "family": "block",
+ "projection": "first",
+ "title": {
+  "title": "SPACER BLOCK",
+  "drawing_no": "MC-3167-34",
+  "revision": "D",
+  "material": "S235JR",
+  "finish": "BLACK OXIDE",
+  "general_tolerance": "ISO 2768-mK",
+  "mass": null,
+  "roughness": "Ra 3.2",
+  "scale": "1:1"
+ },
+ "dims": [
+  "100 ±0.2",
+  "55 ±0.1",
+  "15",
+  "23",
+  "15.5",
+  "22.5",
+  "50.5",
+  "36.5",
+  "78",
+  "15",
+  "13.5",
+  "25",
+  "8"
+ ],
+ "callouts": [
+  "2X Ø6.6 THRU",
+  "CBORE Ø11 x 6.4 DEEP",
+  "Ø18 H7 THRU"
+ ],
+ "holes": [
+  {
+   "kind": "cbore",
+   "count": 2,
+   "dia": 6.6,
+   "thread": null,
+   "depth": "THRU",
+   "cbore_dia": 11,
+   "cbore_depth": 6.4,
+   "csk_dia": null,
+   "fit": null,
+   "pcd": null
+  },
+  {
+   "kind": "plain",
+   "count": 1,
+   "dia": 18,
+   "thread": null,
+   "depth": "THRU",
+   "cbore_dia": null,
+   "cbore_depth": null,
+   "csk_dia": null,
+   "fit": "H7",
+   "pcd": null
+  }
+ ],
+ "envelope": {
+  "type": "prismatic",
+  "length": 100,
+  "width": 55,
+  "height": 15
+ },
+ "profile": null,
+ "holes_3d": [
+  {
+   "kind": "cbore",
+   "centres": [
+    [
+     23.0,
+     15.5
+    ],
+    [
+     23.0,
+     38.0
+    ]
+   ],
+   "dia": 6.6,
+   "depth": null,
+   "thread": null,
+   "thread_depth": null,
+   "cbore": [
+    11,
+    6.4
+   ],
+   "csink": null,
+   "fit": null,
+   "pcd": null
+  },
+  {
+   "kind": "plain",
+   "centres": [
+    [
+     50.5,
+     36.5
+    ]
+   ],
+   "dia": 18,
+   "depth": null,
+   "thread": null,
+   "thread_depth": null,
+   "cbore": null,
+   "csink": null,
+   "fit": "H7",
+   "pcd": null
+  }
+ ],
+ "params": {
+  "L": 100,
+  "W": 55,
+  "H": 15,
+  "chamfer": null,
+  "pocket": [
+   78.0,
+   13.5,
+   15,
+   25,
+   8
+  ]
+ },
+ "volume_mm3": 73878.09
+}

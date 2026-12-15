@@ -1,0 +1,436 @@
+{
+ "source": "drawing.pdf",
+ "page": 1,
+ "pages": 1,
+ "text_source": "pdf",
+ "snapped": true,
+ "answers": {
+  "read_title": {
+   "title": "MOUNTING PLATE",
+   "drawing_no": "RFQ-1140-45",
+   "revision": "B",
+   "material": "C45E",
+   "finish": "ZINC PLATED Fe/Zn 8",
+   "general_tolerance": "ISO 2768-mK",
+   "scale": "1:1",
+   "mass": "3.77 kg",
+   "roughness": "Ra 3.2",
+   "projection": "first"
+  },
+  "read_dims": [
+   "30",
+   "77",
+   "45",
+   "16.5",
+   "37.5",
+   "120",
+   "135",
+   "73.5",
+   "64"
+  ],
+  "read_callouts": [
+   "2X Ø10 THRU",
+   "2X M6x1-6H x 9 DEEP",
+   "4X C2"
+  ],
+  "extract_holes": [
+   {
+    "kind": "tapped",
+    "count": 2,
+    "dia": null,
+    "thread": "M6x1.6",
+    "depth": 9,
+    "cbore_dia": null,
+    "cbore_depth": null,
+    "csk_dia": null,
+    "fit": null,
+    "pcd": null
+   },
+   {
+    "kind": "tapped",
+    "count": 2,
+    "dia": null,
+    "thread": "M10",
+    "depth": "THRU",
+    "cbore_dia": null,
+    "cbore_depth": null,
+    "csk_dia": null,
+    "fit": null,
+    "pcd": null
+   }
+  ],
+  "extract_envelope": {
+   "type": "prismatic",
+   "length": 135,
+   "width": 77,
+   "height": 120
+  }
+ },
+ "details": {
+  "read_title": {
+   "raw": "<answer>{\"title\": \"MOUNTING PLATE\", \"drawing_no\": \"RFQ-1140-45\", \"revision\": \"B\", \"material\": \"C45E\", \"finish\": \"ZINC PLATED Fe/Zn 8\", \"general_tolerance\": \"ISO 2768-mK\", \"scale\": \"1:1\", \"mass\": \"3.77 kg\", \"roughness\": \"Ra 3.2\", \"projection\": \"first\"}</answer>",
+   "model_answer": {
+    "title": "MOUNTING PLATE",
+    "drawing_no": "RFQ-1140-45",
+    "revision": "B",
+    "material": "C45E",
+    "finish": "ZINC PLATED Fe/Zn 8",
+    "general_tolerance": "ISO 2768-mK",
+    "scale": "1:1",
+    "mass": "3.77 kg",
+    "roughness": "Ra 3.2",
+    "projection": "first"
+   },
+   "answer": {
+    "title": "MOUNTING PLATE",
+    "drawing_no": "RFQ-1140-45",
+    "revision": "B",
+    "material": "C45E",
+    "finish": "ZINC PLATED Fe/Zn 8",
+    "general_tolerance": "ISO 2768-mK",
+    "scale": "1:1",
+    "mass": "3.77 kg",
+    "roughness": "Ra 3.2",
+    "projection": "first"
+   },
+   "items": [
+    {
+     "field": "title",
+     "model": "MOUNTING PLATE",
+     "value": "MOUNTING PLATE",
+     "status": "confirmed",
+     "sheet": "MOUNTING PLATE",
+     "alternatives": []
+    },
+    {
+     "field": "drawing_no",
+     "model": "RFQ-1140-45",
+     "value": "RFQ-1140-45",
+     "status": "confirmed",
+     "sheet": "RFQ-1140-45",
+     "alternatives": []
+    },
+    {
+     "field": "revision",
+     "model": "B",
+     "value": "B",
+     "status": "confirmed",
+     "sheet": "B",
+     "alternatives": []
+    },
+    {
+     "field": "material",
+     "model": "C45E",
+     "value": "C45E",
+     "status": "confirmed",
+     "sheet": "C45E",
+     "alternatives": []
+    },
+    {
+     "field": "finish",
+     "model": "ZINC PLATED Fe/Zn 8",
+     "value": "ZINC PLATED Fe/Zn 8",
+     "status": "confirmed",
+     "sheet": "ZINC PLATED Fe/Zn 8",
+     "alternatives": []
+    },
+    {
+     "field": "general_tolerance",
+     "model": "ISO 2768-mK",
+     "value": "ISO 2768-mK",
+     "status": "confirmed",
+     "sheet": "ISO 2768-mK",
+     "alternatives": []
+    },
+    {
+     "field": "scale",
+     "model": "1:1",
+     "value": "1:1",
+     "status": "confirmed",
+     "sheet": "1:1",
+     "alternatives": []
+    },
+    {
+     "field": "mass",
+     "model": "3.77 kg",
+     "value": "3.77 kg",
+     "status": "confirmed",
+     "sheet": "3.77 kg",
+     "alternatives": []
+    },
+    {
+     "field": "roughness",
+     "model": "Ra 3.2",
+     "value": "Ra 3.2",
+     "status": "confirmed",
+     "sheet": "Ra 3.2",
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 6.3
+  },
+  "read_dims": {
+   "raw": "<answer>[\"30\", \"77\", \"45\", \"16.5\", \"37.5\", \"120\", \"135\", \"73.5\", \"64\"]</answer>",
+   "model_answer": [
+    "30",
+    "77",
+    "45",
+    "16.5",
+    "37.5",
+    "120",
+    "135",
+    "73.5",
+    "64"
+   ],
+   "answer": [
+    "30",
+    "77",
+    "45",
+    "16.5",
+    "37.5",
+    "120",
+    "135",
+    "73.5",
+    "64"
+   ],
+   "items": [
+    {
+     "field": 0,
+     "model": "30",
+     "value": "30",
+     "status": "confirmed",
+     "sheet": "30",
+     "alternatives": []
+    },
+    {
+     "field": 1,
+     "model": "77",
+     "value": "77",
+     "status": "confirmed",
+     "sheet": "77",
+     "alternatives": []
+    },
+    {
+     "field": 2,
+     "model": "45",
+     "value": "45",
+     "status": "confirmed",
+     "sheet": "45",
+     "alternatives": []
+    },
+    {
+     "field": 3,
+     "model": "16.5",
+     "value": "16.5",
+     "status": "confirmed",
+     "sheet": "16.5",
+     "alternatives": []
+    },
+    {
+     "field": 4,
+     "model": "37.5",
+     "value": "37.5",
+     "status": "confirmed",
+     "sheet": "37.5",
+     "alternatives": []
+    },
+    {
+     "field": 5,
+     "model": "120",
+     "value": "120",
+     "status": "confirmed",
+     "sheet": "120",
+     "alternatives": []
+    },
+    {
+     "field": 6,
+     "model": "135",
+     "value": "135",
+     "status": "confirmed",
+     "sheet": "135",
+     "alternatives": []
+    },
+    {
+     "field": 7,
+     "model": "73.5",
+     "value": "73.5",
+     "status": "confirmed",
+     "sheet": "73.5",
+     "alternatives": []
+    },
+    {
+     "field": 8,
+     "model": "64",
+     "value": "64",
+     "status": "confirmed",
+     "sheet": "64",
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 4.5
+  },
+  "read_callouts": {
+   "raw": "<answer>[\"2X Ø10 THRU\", \"2X M6x1-6H x 9 DEEP\", \"4X C2\"]</answer>",
+   "model_answer": [
+    "2X Ø10 THRU",
+    "2X M6x1-6H x 9 DEEP",
+    "4X C2"
+   ],
+   "answer": [
+    "2X Ø10 THRU",
+    "2X M6x1-6H x 9 DEEP",
+    "4X C2"
+   ],
+   "items": [
+    {
+     "field": 0,
+     "model": "2X Ø10 THRU",
+     "value": "2X Ø10 THRU",
+     "status": "confirmed",
+     "sheet": "2X Ø10 THRU",
+     "alternatives": []
+    },
+    {
+     "field": 1,
+     "model": "2X M6x1-6H x 9 DEEP",
+     "value": "2X M6x1-6H x 9 DEEP",
+     "status": "confirmed",
+     "sheet": "2X M6x1-6H x 9 DEEP",
+     "alternatives": []
+    },
+    {
+     "field": 2,
+     "model": "4X C2",
+     "value": "4X C2",
+     "status": "confirmed",
+     "sheet": "4X C2",
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 4.4
+  },
+  "extract_holes": {
+   "raw": "<answer>[{\"kind\": \"tapped\", \"count\": 2, \"dia\": null, \"thread\": \"M6x1.6\", \"depth\": 9, \"cbore_dia\": null, \"cbore_depth\": null, \"csk_dia\": null, \"fit\": null, \"pcd\": null}, {\"kind\": \"tapped\", \"count\": 2, \"dia\": null, \"thread\": \"M10\", \"depth\": \"THRU\", \"cbore_dia\": null, \"cbore_depth\": null, \"csk_dia\": null, \"fit\": null, \"pcd\": null}]</answer>",
+   "model_answer": [
+    {
+     "kind": "tapped",
+     "count": 2,
+     "dia": null,
+     "thread": "M6x1.6",
+     "depth": 9,
+     "cbore_dia": null,
+     "cbore_depth": null,
+     "csk_dia": null,
+     "fit": null,
+     "pcd": null
+    },
+    {
+     "kind": "tapped",
+     "count": 2,
+     "dia": null,
+     "thread": "M10",
+     "depth": "THRU",
+     "cbore_dia": null,
+     "cbore_depth": null,
+     "csk_dia": null,
+     "fit": null,
+     "pcd": null
+    }
+   ],
+   "answer": [
+    {
+     "kind": "tapped",
+     "count": 2,
+     "dia": null,
+     "thread": "M6x1.6",
+     "depth": 9,
+     "cbore_dia": null,
+     "cbore_depth": null,
+     "csk_dia": null,
+     "fit": null,
+     "pcd": null
+    },
+    {
+     "kind": "tapped",
+     "count": 2,
+     "dia": null,
+     "thread": "M10",
+     "depth": "THRU",
+     "cbore_dia": null,
+     "cbore_depth": null,
+     "csk_dia": null,
+     "fit": null,
+     "pcd": null
+    }
+   ],
+   "items": [
+    {
+     "field": "[0].depth",
+     "model": 9,
+     "value": 9,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 7.9
+  },
+  "extract_envelope": {
+   "raw": "<answer>{\"type\": \"prismatic\", \"length\": 135, \"width\": 77, \"height\": 120}</answer>",
+   "model_answer": {
+    "type": "prismatic",
+    "length": 135,
+    "width": 77,
+    "height": 120
+   },
+   "answer": {
+    "type": "prismatic",
+    "length": 135,
+    "width": 77,
+    "height": 120
+   },
+   "items": [
+    {
+     "field": "length",
+     "model": 135,
+     "value": 135,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "width",
+     "model": 77,
+     "value": 77,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "height",
+     "model": 120,
+     "value": 120,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 3.8
+  }
+ },
+ "status_counts": {
+  "confirmed": 21,
+  "on sheet": 4
+ },
+ "review": [],
+ "reader": {
+  "model": "deep1024/dimbench-rfq-qwen3-vl-4b-grpo",
+  "via": "hosted demo",
+  "date": "2026-12-15"
+ }
+}

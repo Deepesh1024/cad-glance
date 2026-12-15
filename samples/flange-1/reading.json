@@ -1,0 +1,373 @@
+{
+ "source": "drawing.pdf",
+ "page": 1,
+ "pages": 1,
+ "text_source": "pdf",
+ "snapped": true,
+ "answers": {
+  "read_title": {
+   "title": "COVER FLANGE",
+   "drawing_no": "DB-7613-01",
+   "revision": null,
+   "material": "1.4305",
+   "finish": "PASSIVATED",
+   "general_tolerance": "ISO 2768-mK",
+   "scale": "2:1",
+   "mass": null,
+   "roughness": "Ra 6.3",
+   "projection": "third"
+  },
+  "read_dims": [
+   "Ø32",
+   "Ø60",
+   "5",
+   "8"
+  ],
+  "read_callouts": [
+   "3X Ø4.5 THRU EQ SP",
+   "ON PCD Ø45",
+   "Ø12 H7 THRU"
+  ],
+  "extract_holes": [
+   {
+    "kind": "plain",
+    "count": 3,
+    "dia": 4.5,
+    "depth": "THRU",
+    "pcd": 45
+   },
+   {
+    "kind": "plain",
+    "count": 1,
+    "dia": 12,
+    "depth": "THRU",
+    "fit": "H7"
+   }
+  ],
+  "extract_envelope": {
+   "type": "prismatic",
+   "length": 60,
+   "width": 32,
+   "height": 8
+  }
+ },
+ "details": {
+  "read_title": {
+   "raw": "<answer>{\"title\": \"COVER FLANGE\", \"drawing_no\": \"DB-7613-01\", \"revision\": null, \"material\": \"1.4305\", \"finish\": \"PASSIVATED\", \"general_tolerance\": \"ISO 2768-mK\", \"scale\": \"2:1\", \"mass\": null, \"roughness\": \"Ra 6.3\", \"projection\": \"third\"}</answer>",
+   "model_answer": {
+    "title": "COVER FLANGE",
+    "drawing_no": "DB-7613-01",
+    "revision": null,
+    "material": "1.4305",
+    "finish": "PASSIVATED",
+    "general_tolerance": "ISO 2768-mK",
+    "scale": "2:1",
+    "mass": null,
+    "roughness": "Ra 6.3",
+    "projection": "third"
+   },
+   "answer": {
+    "title": "COVER FLANGE",
+    "drawing_no": "DB-7613-01",
+    "revision": null,
+    "material": "1.4305",
+    "finish": "PASSIVATED",
+    "general_tolerance": "ISO 2768-mK",
+    "scale": "2:1",
+    "mass": null,
+    "roughness": "Ra 6.3",
+    "projection": "third"
+   },
+   "items": [
+    {
+     "field": "title",
+     "model": "COVER FLANGE",
+     "value": "COVER FLANGE",
+     "status": "confirmed",
+     "sheet": "COVER FLANGE",
+     "alternatives": []
+    },
+    {
+     "field": "drawing_no",
+     "model": "DB-7613-01",
+     "value": "DB-7613-01",
+     "status": "confirmed",
+     "sheet": "DB-7613-01",
+     "alternatives": []
+    },
+    {
+     "field": "material",
+     "model": "1.4305",
+     "value": "1.4305",
+     "status": "confirmed",
+     "sheet": "1.4305",
+     "alternatives": []
+    },
+    {
+     "field": "finish",
+     "model": "PASSIVATED",
+     "value": "PASSIVATED",
+     "status": "confirmed",
+     "sheet": "PASSIVATED",
+     "alternatives": []
+    },
+    {
+     "field": "general_tolerance",
+     "model": "ISO 2768-mK",
+     "value": "ISO 2768-mK",
+     "status": "confirmed",
+     "sheet": "ISO 2768-mK",
+     "alternatives": []
+    },
+    {
+     "field": "scale",
+     "model": "2:1",
+     "value": "2:1",
+     "status": "confirmed",
+     "sheet": "2:1",
+     "alternatives": []
+    },
+    {
+     "field": "roughness",
+     "model": "Ra 6.3",
+     "value": "Ra 6.3",
+     "status": "confirmed",
+     "sheet": "Ra 6.3",
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 6.4
+  },
+  "read_dims": {
+   "raw": "<answer>[\"Ø32\", \"Ø60\", \"5\", \"8\"]</answer>",
+   "model_answer": [
+    "Ø32",
+    "Ø60",
+    "5",
+    "8"
+   ],
+   "answer": [
+    "Ø32",
+    "Ø60",
+    "5",
+    "8"
+   ],
+   "items": [
+    {
+     "field": 0,
+     "model": "Ø32",
+     "value": "Ø32",
+     "status": "confirmed",
+     "sheet": "Ø32",
+     "alternatives": []
+    },
+    {
+     "field": 1,
+     "model": "Ø60",
+     "value": "Ø60",
+     "status": "confirmed",
+     "sheet": "Ø60",
+     "alternatives": []
+    },
+    {
+     "field": 2,
+     "model": "5",
+     "value": "5",
+     "status": "confirmed",
+     "sheet": "5",
+     "alternatives": []
+    },
+    {
+     "field": 3,
+     "model": "8",
+     "value": "8",
+     "status": "confirmed",
+     "sheet": "8",
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 3.9
+  },
+  "read_callouts": {
+   "raw": "<answer>[\"3X Ø4.5 THRU EQ SP\", \"ON PCD Ø45\", \"Ø12 H7 THRU\"]</answer>",
+   "model_answer": [
+    "3X Ø4.5 THRU EQ SP",
+    "ON PCD Ø45",
+    "Ø12 H7 THRU"
+   ],
+   "answer": [
+    "3X Ø4.5 THRU EQ SP",
+    "ON PCD Ø45",
+    "Ø12 H7 THRU"
+   ],
+   "items": [
+    {
+     "field": 0,
+     "model": "3X Ø4.5 THRU EQ SP",
+     "value": "3X Ø4.5 THRU EQ SP",
+     "status": "confirmed",
+     "sheet": "3X Ø4.5 THRU EQ SP",
+     "alternatives": []
+    },
+    {
+     "field": 1,
+     "model": "ON PCD Ø45",
+     "value": "ON PCD Ø45",
+     "status": "confirmed",
+     "sheet": "ON PCD Ø45",
+     "alternatives": []
+    },
+    {
+     "field": 2,
+     "model": "Ø12 H7 THRU",
+     "value": "Ø12 H7 THRU",
+     "status": "confirmed",
+     "sheet": "Ø12 H7 THRU",
+     "alternatives": []
+    }
+   ],
+   "missed": [
+    "Ø60",
+    "Ø32"
+   ],
+   "seconds": 4.0
+  },
+  "extract_holes": {
+   "raw": "<answer>[{\"kind\": \"plain\", \"count\": 3, \"dia\": 4.5, \"depth\": \"THRU\", \"pcd\": 45}, {\"kind\": \"plain\", \"count\": 1, \"dia\": 12, \"depth\": \"THRU\", \"fit\": \"H7\"}]</answer>",
+   "model_answer": [
+    {
+     "kind": "plain",
+     "count": 3,
+     "dia": 4.5,
+     "depth": "THRU",
+     "pcd": 45
+    },
+    {
+     "kind": "plain",
+     "count": 1,
+     "dia": 12,
+     "depth": "THRU",
+     "fit": "H7"
+    }
+   ],
+   "answer": [
+    {
+     "kind": "plain",
+     "count": 3,
+     "dia": 4.5,
+     "depth": "THRU",
+     "pcd": 45
+    },
+    {
+     "kind": "plain",
+     "count": 1,
+     "dia": 12,
+     "depth": "THRU",
+     "fit": "H7"
+    }
+   ],
+   "items": [
+    {
+     "field": "[0].dia",
+     "model": 4.5,
+     "value": 4.5,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "[0].pcd",
+     "model": 45,
+     "value": 45,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "[1].dia",
+     "model": 12,
+     "value": 12,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 5.6
+  },
+  "extract_envelope": {
+   "raw": "<answer>{\"type\": \"prismatic\", \"length\": 60, \"width\": 32, \"height\": 8}</answer>",
+   "model_answer": {
+    "type": "prismatic",
+    "length": 60,
+    "width": 32,
+    "height": 8
+   },
+   "answer": {
+    "type": "prismatic",
+    "length": 60,
+    "width": 32,
+    "height": 8
+   },
+   "items": [
+    {
+     "field": "length",
+     "model": 60,
+     "value": 60,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "width",
+     "model": 32,
+     "value": 32,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "height",
+     "model": 8,
+     "value": 8,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 4.0
+  }
+ },
+ "status_counts": {
+  "confirmed": 14,
+  "on sheet": 6
+ },
+ "review": [
+  {
+   "question": "read_callouts",
+   "field": null,
+   "model": null,
+   "value": "Ø60",
+   "status": "possibly missed",
+   "sheet": "Ø60",
+   "alternatives": []
+  },
+  {
+   "question": "read_callouts",
+   "field": null,
+   "model": null,
+   "value": "Ø32",
+   "status": "possibly missed",
+   "sheet": "Ø32",
+   "alternatives": []
+  }
+ ],
+ "reader": {
+  "model": "deep1024/dimbench-rfq-qwen3-vl-4b-grpo",
+  "via": "hosted demo",
+  "date": "2026-12-15"
+ }
+}

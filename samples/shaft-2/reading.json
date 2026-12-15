@@ -1,0 +1,477 @@
+{
+ "source": "drawing.pdf",
+ "page": 1,
+ "pages": 1,
+ "text_source": "pdf",
+ "snapped": true,
+ "answers": {
+  "read_title": {
+   "title": "SPINDLE",
+   "drawing_no": "CG-2006-01",
+   "revision": null,
+   "material": "C45E",
+   "finish": "NONE",
+   "general_tolerance": "ISO 2768-fH",
+   "scale": "2:1",
+   "mass": "0.15 kg",
+   "roughness": "Ra 0.8",
+   "projection": "first"
+  },
+  "read_dims": [
+   "20",
+   "63.5",
+   "45",
+   "75",
+   "30",
+   "Ø15 K6"
+  ],
+  "read_callouts": [
+   "Ø4 THRU",
+   "2X C0.5",
+   "M20x1.5-6g"
+  ],
+  "extract_holes": [
+   {
+    "kind": "plain",
+    "count": 1,
+    "dia": 4,
+    "depth": "THRU"
+   }
+  ],
+  "extract_envelope": {
+   "type": "turned",
+   "length": 75,
+   "max_dia": 20
+  },
+  "extract_profile": {
+   "segments": [
+    {
+     "dia": 20,
+     "length": 45,
+     "tol": null
+    },
+    {
+     "dia": 15,
+     "length": 30,
+     "tol": null
+    }
+   ],
+   "thread": {
+    "size": "M20x1.5-6g",
+    "length": 20,
+    "end": "left"
+   },
+   "groove": null,
+   "cross_hole": {
+    "dia": 4,
+    "x": 75
+   }
+  }
+ },
+ "details": {
+  "read_title": {
+   "raw": "<answer>{\"title\": \"SPINDLE\", \"drawing_no\": \"CG-2006-01\", \"revision\": null, \"material\": \"C45E\", \"finish\": \"NONE\", \"general_tolerance\": \"ISO 2768-fH\", \"scale\": \"2:1\", \"mass\": \"0.15 kg\", \"roughness\": \"Ra 0.8\", \"projection\": \"first\"}</answer>",
+   "model_answer": {
+    "title": "SPINDLE",
+    "drawing_no": "CG-2006-01",
+    "revision": null,
+    "material": "C45E",
+    "finish": "NONE",
+    "general_tolerance": "ISO 2768-fH",
+    "scale": "2:1",
+    "mass": "0.15 kg",
+    "roughness": "Ra 0.8",
+    "projection": "first"
+   },
+   "answer": {
+    "title": "SPINDLE",
+    "drawing_no": "CG-2006-01",
+    "revision": null,
+    "material": "C45E",
+    "finish": "NONE",
+    "general_tolerance": "ISO 2768-fH",
+    "scale": "2:1",
+    "mass": "0.15 kg",
+    "roughness": "Ra 0.8",
+    "projection": "first"
+   },
+   "items": [
+    {
+     "field": "title",
+     "model": "SPINDLE",
+     "value": "SPINDLE",
+     "status": "confirmed",
+     "sheet": "SPINDLE",
+     "alternatives": []
+    },
+    {
+     "field": "drawing_no",
+     "model": "CG-2006-01",
+     "value": "CG-2006-01",
+     "status": "confirmed",
+     "sheet": "CG-2006-01",
+     "alternatives": []
+    },
+    {
+     "field": "material",
+     "model": "C45E",
+     "value": "C45E",
+     "status": "confirmed",
+     "sheet": "C45E",
+     "alternatives": []
+    },
+    {
+     "field": "finish",
+     "model": "NONE",
+     "value": "NONE",
+     "status": "confirmed",
+     "sheet": "NONE",
+     "alternatives": []
+    },
+    {
+     "field": "general_tolerance",
+     "model": "ISO 2768-fH",
+     "value": "ISO 2768-fH",
+     "status": "confirmed",
+     "sheet": "ISO 2768-fH",
+     "alternatives": []
+    },
+    {
+     "field": "scale",
+     "model": "2:1",
+     "value": "2:1",
+     "status": "confirmed",
+     "sheet": "2:1",
+     "alternatives": []
+    },
+    {
+     "field": "mass",
+     "model": "0.15 kg",
+     "value": "0.15 kg",
+     "status": "confirmed",
+     "sheet": "0.15 kg",
+     "alternatives": []
+    },
+    {
+     "field": "roughness",
+     "model": "Ra 0.8",
+     "value": "Ra 0.8",
+     "status": "confirmed",
+     "sheet": "Ra 0.8",
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 8.5
+  },
+  "read_dims": {
+   "raw": "<answer>[\"20\", \"63.5\", \"45\", \"75\", \"30\", \"Ø15 K6\"]</answer>",
+   "model_answer": [
+    "20",
+    "63.5",
+    "45",
+    "75",
+    "30",
+    "Ø15 K6"
+   ],
+   "answer": [
+    "20",
+    "63.5",
+    "45",
+    "75",
+    "30",
+    "Ø15 K6"
+   ],
+   "items": [
+    {
+     "field": 0,
+     "model": "20",
+     "value": "20",
+     "status": "confirmed",
+     "sheet": "20",
+     "alternatives": []
+    },
+    {
+     "field": 1,
+     "model": "63.5",
+     "value": "63.5",
+     "status": "confirmed",
+     "sheet": "63.5",
+     "alternatives": []
+    },
+    {
+     "field": 2,
+     "model": "45",
+     "value": "45",
+     "status": "confirmed",
+     "sheet": "45",
+     "alternatives": []
+    },
+    {
+     "field": 3,
+     "model": "75",
+     "value": "75",
+     "status": "confirmed",
+     "sheet": "75",
+     "alternatives": []
+    },
+    {
+     "field": 4,
+     "model": "30",
+     "value": "30",
+     "status": "confirmed",
+     "sheet": "30",
+     "alternatives": []
+    },
+    {
+     "field": 5,
+     "model": "Ø15 K6",
+     "value": "Ø15 K6",
+     "status": "confirmed",
+     "sheet": "Ø15 k6",
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 4.0
+  },
+  "read_callouts": {
+   "raw": "<answer>[\"Ø4 THRU\", \"2X C0.5\", \"M20x1.5-6g\"]</answer>",
+   "model_answer": [
+    "Ø4 THRU",
+    "2X C0.5",
+    "M20x1.5-6g"
+   ],
+   "answer": [
+    "Ø4 THRU",
+    "2X C0.5",
+    "M20x1.5-6g"
+   ],
+   "items": [
+    {
+     "field": 0,
+     "model": "Ø4 THRU",
+     "value": "Ø4 THRU",
+     "status": "confirmed",
+     "sheet": "Ø4 THRU",
+     "alternatives": []
+    },
+    {
+     "field": 1,
+     "model": "2X C0.5",
+     "value": "2X C0.5",
+     "status": "confirmed",
+     "sheet": "2X C0.5",
+     "alternatives": []
+    },
+    {
+     "field": 2,
+     "model": "M20x1.5-6g",
+     "value": "M20x1.5-6g",
+     "status": "confirmed",
+     "sheet": "M20x1.5-6g",
+     "alternatives": []
+    }
+   ],
+   "missed": [
+    "Ø15 k6"
+   ],
+   "seconds": 3.6
+  },
+  "extract_holes": {
+   "raw": "<answer>[{\"kind\": \"plain\", \"count\": 1, \"dia\": 4, \"depth\": \"THRU\"}]</answer>",
+   "model_answer": [
+    {
+     "kind": "plain",
+     "count": 1,
+     "dia": 4,
+     "depth": "THRU"
+    }
+   ],
+   "answer": [
+    {
+     "kind": "plain",
+     "count": 1,
+     "dia": 4,
+     "depth": "THRU"
+    }
+   ],
+   "items": [
+    {
+     "field": "[0].dia",
+     "model": 4,
+     "value": 4,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 3.5
+  },
+  "extract_envelope": {
+   "raw": "<answer>{\"type\": \"turned\", \"length\": 75, \"max_dia\": 20}</answer>",
+   "model_answer": {
+    "type": "turned",
+    "length": 75,
+    "max_dia": 20
+   },
+   "answer": {
+    "type": "turned",
+    "length": 75,
+    "max_dia": 20
+   },
+   "items": [
+    {
+     "field": "length",
+     "model": 75,
+     "value": 75,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "max_dia",
+     "model": 20,
+     "value": 20,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 3.2
+  },
+  "extract_profile": {
+   "raw": "<answer>{\"segments\": [{\"dia\": 20, \"length\": 45, \"tol\": null}, {\"dia\": 15, \"length\": 30, \"tol\": null}], \"thread\": {\"size\": \"M20x1.5-6g\", \"length\": 20, \"end\": \"left\"}, \"groove\": null, \"cross_hole\": {\"dia\": 4, \"x\": 75}}</answer>",
+   "model_answer": {
+    "segments": [
+     {
+      "dia": 20,
+      "length": 45,
+      "tol": null
+     },
+     {
+      "dia": 15,
+      "length": 30,
+      "tol": null
+     }
+    ],
+    "thread": {
+     "size": "M20x1.5-6g",
+     "length": 20,
+     "end": "left"
+    },
+    "groove": null,
+    "cross_hole": {
+     "dia": 4,
+     "x": 75
+    }
+   },
+   "answer": {
+    "segments": [
+     {
+      "dia": 20,
+      "length": 45,
+      "tol": null
+     },
+     {
+      "dia": 15,
+      "length": 30,
+      "tol": null
+     }
+    ],
+    "thread": {
+     "size": "M20x1.5-6g",
+     "length": 20,
+     "end": "left"
+    },
+    "groove": null,
+    "cross_hole": {
+     "dia": 4,
+     "x": 75
+    }
+   },
+   "items": [
+    {
+     "field": "segments[0].dia",
+     "model": 20,
+     "value": 20,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "segments[0].length",
+     "model": 45,
+     "value": 45,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "segments[1].dia",
+     "model": 15,
+     "value": 15,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "segments[1].length",
+     "model": 30,
+     "value": 30,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "thread.length",
+     "model": 20,
+     "value": 20,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "cross_hole.dia",
+     "model": 4,
+     "value": 4,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "cross_hole.x",
+     "model": 75,
+     "value": 75,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 6.3
+  }
+ },
+ "status_counts": {
+  "confirmed": 17,
+  "on sheet": 10
+ },
+ "review": [
+  {
+   "question": "read_callouts",
+   "field": null,
+   "model": null,
+   "value": "Ø15 k6",
+   "status": "possibly missed",
+   "sheet": "Ø15 k6",
+   "alternatives": []
+  }
+ ],
+ "reader": {
+  "model": "deep1024/dimbench-rfq-qwen3-vl-4b-grpo",
+  "via": "hosted demo",
+  "date": "2026-12-15"
+ }
+}

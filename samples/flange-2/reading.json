@@ -1,0 +1,411 @@
+{
+ "source": "drawing.pdf",
+ "page": 1,
+ "pages": 1,
+ "text_source": "pdf",
+ "snapped": true,
+ "answers": {
+  "read_title": {
+   "title": "PUMP FLANGE",
+   "drawing_no": "DB-6062-91",
+   "revision": "D",
+   "material": "11SMnPb30",
+   "finish": "BLACK OXIDE",
+   "general_tolerance": "ISO 2768-f",
+   "scale": "2:1",
+   "mass": null,
+   "roughness": "Ra 0.8",
+   "projection": "first"
+  },
+  "read_dims": [
+   "Ø30",
+   "C1.5",
+   "5",
+   "10",
+   "Ø60",
+   "Ø20 THRU"
+  ],
+  "read_callouts": [
+   "C1.5",
+   "4X Ø6.6 THRU EQ SP",
+   "ON PCD Ø45",
+   "Ø20 THRU"
+  ],
+  "extract_holes": [
+   {
+    "kind": "plain",
+    "count": 4,
+    "dia": 6.6,
+    "depth": "THRU",
+    "pcd": 45
+   },
+   {
+    "kind": "plain",
+    "count": 4,
+    "dia": 20,
+    "depth": "THRU"
+   }
+  ],
+  "extract_envelope": {
+   "type": "prismatic",
+   "length": 60,
+   "width": 60,
+   "height": 10
+  }
+ },
+ "details": {
+  "read_title": {
+   "raw": "<answer>{\"title\": \"PUMP FLANGE\", \"drawing_no\": \"DB-6062-91\", \"revision\": \"D\", \"material\": \"11SMnPb30\", \"finish\": \"BLACK OXIDE\", \"general_tolerance\": \"ISO 2768-f\", \"scale\": \"2:1\", \"mass\": null, \"roughness\": \"Ra 0.8\", \"projection\": \"first\"}</answer>",
+   "model_answer": {
+    "title": "PUMP FLANGE",
+    "drawing_no": "DB-6062-91",
+    "revision": "D",
+    "material": "11SMnPb30",
+    "finish": "BLACK OXIDE",
+    "general_tolerance": "ISO 2768-f",
+    "scale": "2:1",
+    "mass": null,
+    "roughness": "Ra 0.8",
+    "projection": "first"
+   },
+   "answer": {
+    "title": "PUMP FLANGE",
+    "drawing_no": "DB-6062-91",
+    "revision": "D",
+    "material": "11SMnPb30",
+    "finish": "BLACK OXIDE",
+    "general_tolerance": "ISO 2768-f",
+    "scale": "2:1",
+    "mass": null,
+    "roughness": "Ra 0.8",
+    "projection": "first"
+   },
+   "items": [
+    {
+     "field": "title",
+     "model": "PUMP FLANGE",
+     "value": "PUMP FLANGE",
+     "status": "confirmed",
+     "sheet": "PUMP FLANGE",
+     "alternatives": []
+    },
+    {
+     "field": "drawing_no",
+     "model": "DB-6062-91",
+     "value": "DB-6062-91",
+     "status": "confirmed",
+     "sheet": "DB-6062-91",
+     "alternatives": []
+    },
+    {
+     "field": "revision",
+     "model": "D",
+     "value": "D",
+     "status": "confirmed",
+     "sheet": "D",
+     "alternatives": []
+    },
+    {
+     "field": "material",
+     "model": "11SMnPb30",
+     "value": "11SMnPb30",
+     "status": "confirmed",
+     "sheet": "11SMnPb30",
+     "alternatives": []
+    },
+    {
+     "field": "finish",
+     "model": "BLACK OXIDE",
+     "value": "BLACK OXIDE",
+     "status": "confirmed",
+     "sheet": "BLACK OXIDE",
+     "alternatives": []
+    },
+    {
+     "field": "general_tolerance",
+     "model": "ISO 2768-f",
+     "value": "ISO 2768-f",
+     "status": "confirmed",
+     "sheet": "ISO 2768-f",
+     "alternatives": []
+    },
+    {
+     "field": "scale",
+     "model": "2:1",
+     "value": "2:1",
+     "status": "confirmed",
+     "sheet": "2:1",
+     "alternatives": []
+    },
+    {
+     "field": "roughness",
+     "model": "Ra 0.8",
+     "value": "Ra 0.8",
+     "status": "confirmed",
+     "sheet": "Ra 0.8",
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 6.3
+  },
+  "read_dims": {
+   "raw": "<answer>[\"Ø30\", \"C1.5\", \"5\", \"10\", \"Ø60\", \"Ø20 THRU\"]</answer>",
+   "model_answer": [
+    "Ø30",
+    "C1.5",
+    "5",
+    "10",
+    "Ø60",
+    "Ø20 THRU"
+   ],
+   "answer": [
+    "Ø30",
+    "C1.5",
+    "5",
+    "10",
+    "Ø60",
+    "Ø20 THRU"
+   ],
+   "items": [
+    {
+     "field": 0,
+     "model": "Ø30",
+     "value": "Ø30",
+     "status": "confirmed",
+     "sheet": "Ø30",
+     "alternatives": []
+    },
+    {
+     "field": 1,
+     "model": "C1.5",
+     "value": "C1.5",
+     "status": "confirmed",
+     "sheet": "C1.5",
+     "alternatives": []
+    },
+    {
+     "field": 2,
+     "model": "5",
+     "value": "5",
+     "status": "confirmed",
+     "sheet": "5",
+     "alternatives": []
+    },
+    {
+     "field": 3,
+     "model": "10",
+     "value": "10",
+     "status": "confirmed",
+     "sheet": "10",
+     "alternatives": []
+    },
+    {
+     "field": 4,
+     "model": "Ø60",
+     "value": "Ø60",
+     "status": "confirmed",
+     "sheet": "Ø60",
+     "alternatives": []
+    },
+    {
+     "field": 5,
+     "model": "Ø20 THRU",
+     "value": "Ø20 THRU",
+     "status": "confirmed",
+     "sheet": "Ø20 THRU",
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 4.0
+  },
+  "read_callouts": {
+   "raw": "<answer>[\"C1.5\", \"4X Ø6.6 THRU EQ SP\", \"ON PCD Ø45\", \"Ø20 THRU\"]</answer>",
+   "model_answer": [
+    "C1.5",
+    "4X Ø6.6 THRU EQ SP",
+    "ON PCD Ø45",
+    "Ø20 THRU"
+   ],
+   "answer": [
+    "C1.5",
+    "4X Ø6.6 THRU EQ SP",
+    "ON PCD Ø45",
+    "Ø20 THRU"
+   ],
+   "items": [
+    {
+     "field": 0,
+     "model": "C1.5",
+     "value": "C1.5",
+     "status": "confirmed",
+     "sheet": "C1.5",
+     "alternatives": []
+    },
+    {
+     "field": 1,
+     "model": "4X Ø6.6 THRU EQ SP",
+     "value": "4X Ø6.6 THRU EQ SP",
+     "status": "confirmed",
+     "sheet": "4X Ø6.6 THRU EQ SP",
+     "alternatives": []
+    },
+    {
+     "field": 2,
+     "model": "ON PCD Ø45",
+     "value": "ON PCD Ø45",
+     "status": "confirmed",
+     "sheet": "ON PCD Ø45",
+     "alternatives": []
+    },
+    {
+     "field": 3,
+     "model": "Ø20 THRU",
+     "value": "Ø20 THRU",
+     "status": "confirmed",
+     "sheet": "Ø20 THRU",
+     "alternatives": []
+    }
+   ],
+   "missed": [
+    "Ø60",
+    "Ø30"
+   ],
+   "seconds": 4.1
+  },
+  "extract_holes": {
+   "raw": "<answer>[{\"kind\": \"plain\", \"count\": 4, \"dia\": 6.6, \"depth\": \"THRU\", \"pcd\": 45}, {\"kind\": \"plain\", \"count\": 4, \"dia\": 20, \"depth\": \"THRU\"}]</answer>",
+   "model_answer": [
+    {
+     "kind": "plain",
+     "count": 4,
+     "dia": 6.6,
+     "depth": "THRU",
+     "pcd": 45
+    },
+    {
+     "kind": "plain",
+     "count": 4,
+     "dia": 20,
+     "depth": "THRU"
+    }
+   ],
+   "answer": [
+    {
+     "kind": "plain",
+     "count": 4,
+     "dia": 6.6,
+     "depth": "THRU",
+     "pcd": 45
+    },
+    {
+     "kind": "plain",
+     "count": 4,
+     "dia": 20,
+     "depth": "THRU"
+    }
+   ],
+   "items": [
+    {
+     "field": "[0].dia",
+     "model": 6.6,
+     "value": 6.6,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "[0].pcd",
+     "model": 45,
+     "value": 45,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "[1].dia",
+     "model": 20,
+     "value": 20,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 5.3
+  },
+  "extract_envelope": {
+   "raw": "<answer>{\"type\": \"prismatic\", \"length\": 60, \"width\": 60, \"height\": 10}</answer>",
+   "model_answer": {
+    "type": "prismatic",
+    "length": 60,
+    "width": 60,
+    "height": 10
+   },
+   "answer": {
+    "type": "prismatic",
+    "length": 60,
+    "width": 60,
+    "height": 10
+   },
+   "items": [
+    {
+     "field": "length",
+     "model": 60,
+     "value": 60,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "width",
+     "model": 60,
+     "value": 60,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "height",
+     "model": 10,
+     "value": 10,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 3.8
+  }
+ },
+ "status_counts": {
+  "confirmed": 18,
+  "on sheet": 6
+ },
+ "review": [
+  {
+   "question": "read_callouts",
+   "field": null,
+   "model": null,
+   "value": "Ø60",
+   "status": "possibly missed",
+   "sheet": "Ø60",
+   "alternatives": []
+  },
+  {
+   "question": "read_callouts",
+   "field": null,
+   "model": null,
+   "value": "Ø30",
+   "status": "possibly missed",
+   "sheet": "Ø30",
+   "alternatives": []
+  }
+ ],
+ "reader": {
+  "model": "deep1024/dimbench-rfq-qwen3-vl-4b-grpo",
+  "via": "hosted demo",
+  "date": "2026-12-15"
+ }
+}

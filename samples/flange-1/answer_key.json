@@ -1,0 +1,114 @@
+{
+ "family": "flange",
+ "projection": "third",
+ "title": {
+  "title": "COVER FLANGE",
+  "drawing_no": "DB-7613-01",
+  "revision": null,
+  "material": "1.4305",
+  "finish": "PASSIVATED",
+  "general_tolerance": "ISO 2768-mK",
+  "mass": null,
+  "roughness": "Ra 6.3",
+  "scale": "2:1"
+ },
+ "dims": [
+  "Ø60",
+  "8",
+  "Ø32",
+  "5"
+ ],
+ "callouts": [
+  "3X Ø4.5 THRU EQ SP",
+  "ON PCD Ø45",
+  "Ø12 H7 THRU",
+  "C1"
+ ],
+ "holes": [
+  {
+   "kind": "plain",
+   "count": 3,
+   "dia": 4.5,
+   "thread": null,
+   "depth": "THRU",
+   "cbore_dia": null,
+   "cbore_depth": null,
+   "csk_dia": null,
+   "fit": null,
+   "pcd": 45
+  },
+  {
+   "kind": "plain",
+   "count": 1,
+   "dia": 12,
+   "thread": null,
+   "depth": "THRU",
+   "cbore_dia": null,
+   "cbore_depth": null,
+   "csk_dia": null,
+   "fit": "H7",
+   "pcd": null
+  }
+ ],
+ "envelope": {
+  "type": "turned",
+  "length": 13,
+  "max_dia": 60
+ },
+ "profile": null,
+ "holes_3d": [
+  {
+   "kind": "plain",
+   "centres": [
+    [
+     22.5,
+     0.0
+    ],
+    [
+     -11.25,
+     19.485572
+    ],
+    [
+     -11.25,
+     -19.485572
+    ]
+   ],
+   "dia": 4.5,
+   "depth": null,
+   "thread": null,
+   "thread_depth": null,
+   "cbore": null,
+   "csink": null,
+   "fit": null,
+   "pcd": 45
+  },
+  {
+   "kind": "plain",
+   "centres": [
+    [
+     0,
+     0
+    ]
+   ],
+   "dia": 12,
+   "depth": null,
+   "thread": null,
+   "thread_depth": null,
+   "cbore": null,
+   "csink": null,
+   "fit": "H7",
+   "pcd": null
+  }
+ ],
+ "params": {
+  "D": 60,
+  "T": 8,
+  "hub": [
+   32,
+   5
+  ],
+  "chamfer": 1,
+  "start": 0
+ },
+ "volume_mm3": 24695.54
+}

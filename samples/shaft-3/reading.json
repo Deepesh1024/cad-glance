@@ -1,0 +1,721 @@
+{
+ "source": "drawing.pdf",
+ "page": 1,
+ "pages": 1,
+ "text_source": "pdf",
+ "snapped": true,
+ "answers": {
+  "read_title": {
+   "title": "GUIDE PIN",
+   "drawing_no": "DB-2935-02",
+   "revision": "A",
+   "material": "11SMnPb30",
+   "finish": "ZINC PLATED Fe/Zn 8",
+   "general_tolerance": "ISO 2768-f",
+   "scale": "1:1",
+   "mass": "0.40 kg",
+   "roughness": "Ra 0.8",
+   "projection": "third"
+  },
+  "read_dims": [
+   "36",
+   "84",
+   "4",
+   "15",
+   "30",
+   "15",
+   "55",
+   "60",
+   "160",
+   "Ø3 THRU",
+   "Ø35",
+   "Ø20 Ø6",
+   "Ø12 Ø6",
+   "GROOVE Ø17"
+  ],
+  "read_callouts": [
+   "Ø3 THRU",
+   "2X C1.5",
+   "M24x2-6g",
+   "GROOVE Ø17"
+  ],
+  "extract_holes": [
+   {
+    "kind": "plain",
+    "count": 1,
+    "dia": 3,
+    "depth": "THRU"
+   }
+  ],
+  "extract_envelope": {
+   "type": "turned",
+   "length": 160,
+   "max_dia": 35
+  },
+  "extract_profile": {
+   "segments": [
+    {
+     "dia": 35,
+     "length": 30,
+     "tol": null
+    },
+    {
+     "dia": 20,
+     "length": 15,
+     "tol": null
+    },
+    {
+     "dia": 20,
+     "length": 55,
+     "tol": null
+    },
+    {
+     "dia": 12,
+     "length": 60,
+     "tol": null
+    }
+   ],
+   "thread": {
+    "size": "M24x2-6g",
+    "length": 15,
+    "end": "left"
+   },
+   "groove": {
+    "width": 17,
+    "dia": 17,
+    "x": 84
+   },
+   "cross_hole": {
+    "dia": 3,
+    "x": 84
+   }
+  }
+ },
+ "details": {
+  "read_title": {
+   "raw": "<answer>{\"title\": \"GUIDE PIN\", \"drawing_no\": \"DB-2935-02\", \"revision\": \"A\", \"material\": \"11SMnPb30\", \"finish\": \"ZINC PLATED Fe/Zn 8\", \"general_tolerance\": \"ISO 2768-f\", \"scale\": \"1:1\", \"mass\": \"0.40 kg\", \"roughness\": \"Ra 0.8\", \"projection\": \"third\"}</answer>",
+   "model_answer": {
+    "title": "GUIDE PIN",
+    "drawing_no": "DB-2935-02",
+    "revision": "A",
+    "material": "11SMnPb30",
+    "finish": "ZINC PLATED Fe/Zn 8",
+    "general_tolerance": "ISO 2768-f",
+    "scale": "1:1",
+    "mass": "0.40 kg",
+    "roughness": "Ra 0.8",
+    "projection": "third"
+   },
+   "answer": {
+    "title": "GUIDE PIN",
+    "drawing_no": "DB-2935-02",
+    "revision": "A",
+    "material": "11SMnPb30",
+    "finish": "ZINC PLATED Fe/Zn 8",
+    "general_tolerance": "ISO 2768-f",
+    "scale": "1:1",
+    "mass": "0.40 kg",
+    "roughness": "Ra 0.8",
+    "projection": "third"
+   },
+   "items": [
+    {
+     "field": "title",
+     "model": "GUIDE PIN",
+     "value": "GUIDE PIN",
+     "status": "confirmed",
+     "sheet": "GUIDE PIN",
+     "alternatives": []
+    },
+    {
+     "field": "drawing_no",
+     "model": "DB-2935-02",
+     "value": "DB-2935-02",
+     "status": "confirmed",
+     "sheet": "DB-2935-02",
+     "alternatives": []
+    },
+    {
+     "field": "revision",
+     "model": "A",
+     "value": "A",
+     "status": "confirmed",
+     "sheet": "A",
+     "alternatives": []
+    },
+    {
+     "field": "material",
+     "model": "11SMnPb30",
+     "value": "11SMnPb30",
+     "status": "confirmed",
+     "sheet": "11SMnPb30",
+     "alternatives": []
+    },
+    {
+     "field": "finish",
+     "model": "ZINC PLATED Fe/Zn 8",
+     "value": "ZINC PLATED Fe/Zn 8",
+     "status": "confirmed",
+     "sheet": "ZINC PLATED Fe/Zn 8",
+     "alternatives": []
+    },
+    {
+     "field": "general_tolerance",
+     "model": "ISO 2768-f",
+     "value": "ISO 2768-f",
+     "status": "confirmed",
+     "sheet": "ISO 2768-f",
+     "alternatives": []
+    },
+    {
+     "field": "scale",
+     "model": "1:1",
+     "value": "1:1",
+     "status": "confirmed",
+     "sheet": "1:1",
+     "alternatives": []
+    },
+    {
+     "field": "mass",
+     "model": "0.40 kg",
+     "value": "0.40 kg",
+     "status": "confirmed",
+     "sheet": "0.40 kg",
+     "alternatives": []
+    },
+    {
+     "field": "roughness",
+     "model": "Ra 0.8",
+     "value": "Ra 0.8",
+     "status": "confirmed",
+     "sheet": "Ra 0.8",
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 6.1
+  },
+  "read_dims": {
+   "raw": "<answer>[\"36\", \"84\", \"4\", \"15\", \"30\", \"15\", \"55\", \"60\", \"160\", \"Ø3 THRU\", \"Ø35\", \"Ø20 Ø6\", \"Ø12 Ø6\", \"GROOVE Ø17\"]</answer>",
+   "model_answer": [
+    "36",
+    "84",
+    "4",
+    "15",
+    "30",
+    "15",
+    "55",
+    "60",
+    "160",
+    "Ø3 THRU",
+    "Ø35",
+    "Ø20 Ø6",
+    "Ø12 Ø6",
+    "GROOVE Ø17"
+   ],
+   "answer": [
+    "36",
+    "84",
+    "4",
+    "15",
+    "30",
+    "15",
+    "55",
+    "60",
+    "160",
+    "Ø3 THRU",
+    "Ø35",
+    "Ø20 Ø6",
+    "Ø12 Ø6",
+    "GROOVE Ø17"
+   ],
+   "items": [
+    {
+     "field": 0,
+     "model": "36",
+     "value": "36",
+     "status": "confirmed",
+     "sheet": "36",
+     "alternatives": []
+    },
+    {
+     "field": 1,
+     "model": "84",
+     "value": "84",
+     "status": "confirmed",
+     "sheet": "84",
+     "alternatives": []
+    },
+    {
+     "field": 2,
+     "model": "4",
+     "value": "4",
+     "status": "confirmed",
+     "sheet": "4",
+     "alternatives": []
+    },
+    {
+     "field": 3,
+     "model": "15",
+     "value": "15",
+     "status": "confirmed",
+     "sheet": "15",
+     "alternatives": []
+    },
+    {
+     "field": 4,
+     "model": "30",
+     "value": "30",
+     "status": "confirmed",
+     "sheet": "30",
+     "alternatives": []
+    },
+    {
+     "field": 5,
+     "model": "15",
+     "value": "15",
+     "status": "confirmed",
+     "sheet": "15",
+     "alternatives": []
+    },
+    {
+     "field": 6,
+     "model": "55",
+     "value": "55",
+     "status": "confirmed",
+     "sheet": "55",
+     "alternatives": []
+    },
+    {
+     "field": 7,
+     "model": "60",
+     "value": "60",
+     "status": "confirmed",
+     "sheet": "60",
+     "alternatives": []
+    },
+    {
+     "field": 8,
+     "model": "160",
+     "value": "160",
+     "status": "confirmed",
+     "sheet": "160",
+     "alternatives": []
+    },
+    {
+     "field": 9,
+     "model": "Ø3 THRU",
+     "value": "Ø3 THRU",
+     "status": "confirmed",
+     "sheet": "Ø3 THRU",
+     "alternatives": []
+    },
+    {
+     "field": 10,
+     "model": "Ø35",
+     "value": "Ø35",
+     "status": "confirmed",
+     "sheet": "Ø35",
+     "alternatives": []
+    },
+    {
+     "field": 11,
+     "model": "Ø20 Ø6",
+     "value": "Ø20 Ø6",
+     "status": "unverified",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": 12,
+     "model": "Ø12 Ø6",
+     "value": "Ø12 Ø6",
+     "status": "unverified",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": 13,
+     "model": "GROOVE Ø17",
+     "value": "GROOVE Ø17",
+     "status": "confirmed",
+     "sheet": "GROOVE Ø17",
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 5.2
+  },
+  "read_callouts": {
+   "raw": "<answer>[\"Ø3 THRU\", \"2X C1.5\", \"M24x2-6g\", \"GROOVE Ø17\"]</answer>",
+   "model_answer": [
+    "Ø3 THRU",
+    "2X C1.5",
+    "M24x2-6g",
+    "GROOVE Ø17"
+   ],
+   "answer": [
+    "Ø3 THRU",
+    "2X C1.5",
+    "M24x2-6g",
+    "GROOVE Ø17"
+   ],
+   "items": [
+    {
+     "field": 0,
+     "model": "Ø3 THRU",
+     "value": "Ø3 THRU",
+     "status": "confirmed",
+     "sheet": "Ø3 THRU",
+     "alternatives": []
+    },
+    {
+     "field": 1,
+     "model": "2X C1.5",
+     "value": "2X C1.5",
+     "status": "confirmed",
+     "sheet": "2X C1.5",
+     "alternatives": []
+    },
+    {
+     "field": 2,
+     "model": "M24x2-6g",
+     "value": "M24x2-6g",
+     "status": "confirmed",
+     "sheet": "M24x2-6g",
+     "alternatives": []
+    },
+    {
+     "field": 3,
+     "model": "GROOVE Ø17",
+     "value": "GROOVE Ø17",
+     "status": "confirmed",
+     "sheet": "GROOVE Ø17",
+     "alternatives": []
+    }
+   ],
+   "missed": [
+    "Ø35",
+    "Ø20 g6",
+    "Ø12 g6"
+   ],
+   "seconds": 3.8
+  },
+  "extract_holes": {
+   "raw": "<answer>[{\"kind\": \"plain\", \"count\": 1, \"dia\": 3, \"depth\": \"THRU\"}]</answer>",
+   "model_answer": [
+    {
+     "kind": "plain",
+     "count": 1,
+     "dia": 3,
+     "depth": "THRU"
+    }
+   ],
+   "answer": [
+    {
+     "kind": "plain",
+     "count": 1,
+     "dia": 3,
+     "depth": "THRU"
+    }
+   ],
+   "items": [
+    {
+     "field": "[0].dia",
+     "model": 3,
+     "value": 3,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 3.9
+  },
+  "extract_envelope": {
+   "raw": "<answer>{\"type\": \"turned\", \"length\": 160, \"max_dia\": 35}</answer>",
+   "model_answer": {
+    "type": "turned",
+    "length": 160,
+    "max_dia": 35
+   },
+   "answer": {
+    "type": "turned",
+    "length": 160,
+    "max_dia": 35
+   },
+   "items": [
+    {
+     "field": "length",
+     "model": 160,
+     "value": 160,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "max_dia",
+     "model": 35,
+     "value": 35,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 4.1
+  },
+  "extract_profile": {
+   "raw": "<answer>{\"segments\": [{\"dia\": 35, \"length\": 30, \"tol\": null}, {\"dia\": 20, \"length\": 15, \"tol\": null}, {\"dia\": 20, \"length\": 55, \"tol\": null}, {\"dia\": 12, \"length\": 60, \"tol\": null}], \"thread\": {\"size\": \"M24x2-6g\", \"length\": 15, \"end\": \"left\"}, \"groove\": {\"width\": 17, \"dia\": 17, \"x\": 84}, \"cross_hole\": {\"dia\": 3, \"x\": 84}}</answer>",
+   "model_answer": {
+    "segments": [
+     {
+      "dia": 35,
+      "length": 30,
+      "tol": null
+     },
+     {
+      "dia": 20,
+      "length": 15,
+      "tol": null
+     },
+     {
+      "dia": 20,
+      "length": 55,
+      "tol": null
+     },
+     {
+      "dia": 12,
+      "length": 60,
+      "tol": null
+     }
+    ],
+    "thread": {
+     "size": "M24x2-6g",
+     "length": 15,
+     "end": "left"
+    },
+    "groove": {
+     "width": 17,
+     "dia": 17,
+     "x": 84
+    },
+    "cross_hole": {
+     "dia": 3,
+     "x": 84
+    }
+   },
+   "answer": {
+    "segments": [
+     {
+      "dia": 35,
+      "length": 30,
+      "tol": null
+     },
+     {
+      "dia": 20,
+      "length": 15,
+      "tol": null
+     },
+     {
+      "dia": 20,
+      "length": 55,
+      "tol": null
+     },
+     {
+      "dia": 12,
+      "length": 60,
+      "tol": null
+     }
+    ],
+    "thread": {
+     "size": "M24x2-6g",
+     "length": 15,
+     "end": "left"
+    },
+    "groove": {
+     "width": 17,
+     "dia": 17,
+     "x": 84
+    },
+    "cross_hole": {
+     "dia": 3,
+     "x": 84
+    }
+   },
+   "items": [
+    {
+     "field": "segments[0].dia",
+     "model": 35,
+     "value": 35,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "segments[0].length",
+     "model": 30,
+     "value": 30,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "segments[1].dia",
+     "model": 20,
+     "value": 20,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "segments[1].length",
+     "model": 15,
+     "value": 15,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "segments[2].dia",
+     "model": 20,
+     "value": 20,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "segments[2].length",
+     "model": 55,
+     "value": 55,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "segments[3].dia",
+     "model": 12,
+     "value": 12,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "segments[3].length",
+     "model": 60,
+     "value": 60,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "thread.length",
+     "model": 15,
+     "value": 15,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "groove.width",
+     "model": 17,
+     "value": 17,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "groove.dia",
+     "model": 17,
+     "value": 17,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "groove.x",
+     "model": 84,
+     "value": 84,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "cross_hole.dia",
+     "model": 3,
+     "value": 3,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "cross_hole.x",
+     "model": 84,
+     "value": 84,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 8.5
+  }
+ },
+ "status_counts": {
+  "confirmed": 25,
+  "unverified": 2,
+  "on sheet": 17
+ },
+ "review": [
+  {
+   "question": "read_dims",
+   "field": 11,
+   "model": "Ø20 Ø6",
+   "value": "Ø20 Ø6",
+   "status": "unverified",
+   "sheet": null,
+   "alternatives": []
+  },
+  {
+   "question": "read_dims",
+   "field": 12,
+   "model": "Ø12 Ø6",
+   "value": "Ø12 Ø6",
+   "status": "unverified",
+   "sheet": null,
+   "alternatives": []
+  },
+  {
+   "question": "read_callouts",
+   "field": null,
+   "model": null,
+   "value": "Ø35",
+   "status": "possibly missed",
+   "sheet": "Ø35",
+   "alternatives": []
+  },
+  {
+   "question": "read_callouts",
+   "field": null,
+   "model": null,
+   "value": "Ø20 g6",
+   "status": "possibly missed",
+   "sheet": "Ø20 g6",
+   "alternatives": []
+  },
+  {
+   "question": "read_callouts",
+   "field": null,
+   "model": null,
+   "value": "Ø12 g6",
+   "status": "possibly missed",
+   "sheet": "Ø12 g6",
+   "alternatives": []
+  }
+ ],
+ "reader": {
+  "model": "deep1024/dimbench-rfq-qwen3-vl-4b-grpo",
+  "via": "hosted demo",
+  "date": "2026-12-15"
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "family": "block",
+ "projection": "third",
+ "title": {
+  "title": "SPACER BLOCK",
+  "drawing_no": "MC-7637-33",
+  "revision": null,
+  "material": "EN AW-5083 H111",
+  "finish": "NONE",
+  "general_tolerance": "ISO 2768-mH",
+  "mass": "0.23 kg",
+  "roughness": "Ra 1.6",
+  "scale": "2:1"
+ },
+ "dims": [
+  "95",
+  "45",
+  "25",
+  "14",
+  "20.5",
+  "17.5",
+  "69",
+  "22"
+ ],
+ "callouts": [
+  "2X Ø6.6 THRU",
+  "CSK Ø13.4 x 90°",
+  "Ø30 H7 THRU"
+ ],
+ "holes": [
+  {
+   "kind": "csink",
+   "count": 2,
+   "dia": 6.6,
+   "thread": null,
+   "depth": "THRU",
+   "cbore_dia": null,
+   "cbore_depth": null,
+   "csk_dia": 13.4,
+   "fit": null,
+   "pcd": null
+  },
+  {
+   "kind": "plain",
+   "count": 1,
+   "dia": 30,
+   "thread": null,
+   "depth": "THRU",
+   "cbore_dia": null,
+   "cbore_depth": null,
+   "csk_dia": null,
+   "fit": "H7",
+   "pcd": null
+  }
+ ],
+ "envelope": {
+  "type": "prismatic",
+  "length": 95,
+  "width": 45,
+  "height": 25
+ },
+ "profile": null,
+ "holes_3d": [
+  {
+   "kind": "csink",
+   "centres": [
+    [
+     14.0,
+     17.5
+    ],
+    [
+     34.5,
+     17.5
+    ]
+   ],
+   "dia": 6.6,
+   "depth": null,
+   "thread": null,
+   "thread_depth": null,
+   "cbore": null,
+   "csink": 13.4,
+   "fit": null,
+   "pcd": null
+  },
+  {
+   "kind": "plain",
+   "centres": [
+    [
+     69.0,
+     22.0
+    ]
+   ],
+   "dia": 30,
+   "depth": null,
+   "thread": null,
+   "thread_depth": null,
+   "cbore": null,
+   "csink": null,
+   "fit": "H7",
+   "pcd": null
+  }
+ ],
+ "params": {
+  "L": 95,
+  "W": 45,
+  "H": 25,
+  "chamfer": null,
+  "pocket": null
+ },
+ "volume_mm3": 87170.94
+}

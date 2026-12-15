@@ -4,3 +4,7 @@ __pycache__/
 ._*
 .DS_Store
 replies.json
+workspace_data/
+web/node_modules/
+web/dist/
+.pytest_cache/

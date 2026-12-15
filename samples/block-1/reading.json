@@ -1,0 +1,410 @@
+{
+ "source": "drawing.pdf",
+ "page": 1,
+ "pages": 1,
+ "text_source": "pdf",
+ "snapped": true,
+ "answers": {
+  "read_title": {
+   "title": "SPACER BLOCK",
+   "drawing_no": "MC-7637-33",
+   "revision": null,
+   "material": "EN AW-5083 H111",
+   "finish": "NONE",
+   "general_tolerance": "ISO 2768-mH",
+   "scale": "2:1",
+   "mass": "0.23 kg",
+   "roughness": "Ra 1.6",
+   "projection": "third"
+  },
+  "read_dims": [
+   "95",
+   "45",
+   "14",
+   "20.5",
+   "69",
+   "17.5",
+   "22"
+  ],
+  "read_callouts": [
+   "2X Ø6.6 THRU",
+   "CSK Ø13.4 x 90°",
+   "Ø30 H7 THRU"
+  ],
+  "extract_holes": [
+   {
+    "kind": "csink",
+    "count": 2,
+    "dia": 6.6,
+    "thread": null,
+    "depth": "THRU",
+    "csk_dia": 13.4,
+    "fit": null
+   },
+   {
+    "kind": "cbore",
+    "count": 1,
+    "dia": 7,
+    "thread": null,
+    "depth": "THRU",
+    "cbore_dia": null,
+    "cbore_depth": null,
+    "csk_dia": null,
+    "fit": "H7"
+   }
+  ],
+  "extract_envelope": {
+   "type": "prismatic",
+   "length": 95,
+   "width": 45,
+   "height": 25
+  }
+ },
+ "details": {
+  "read_title": {
+   "raw": "<answer>{\"title\": \"SPACER BLOCK\", \"drawing_no\": \"MC-7637-33\", \"revision\": null, \"material\": \"EN AW-5083 H111\", \"finish\": \"NONE\", \"general_tolerance\": \"ISO 2768-mH\", \"scale\": \"2:1\", \"mass\": \"0.23 kg\", \"roughness\": \"Ra 1.6\", \"projection\": \"third\"}</answer>",
+   "model_answer": {
+    "title": "SPACER BLOCK",
+    "drawing_no": "MC-7637-33",
+    "revision": null,
+    "material": "EN AW-5083 H111",
+    "finish": "NONE",
+    "general_tolerance": "ISO 2768-mH",
+    "scale": "2:1",
+    "mass": "0.23 kg",
+    "roughness": "Ra 1.6",
+    "projection": "third"
+   },
+   "answer": {
+    "title": "SPACER BLOCK",
+    "drawing_no": "MC-7637-33",
+    "revision": null,
+    "material": "EN AW-5083 H111",
+    "finish": "NONE",
+    "general_tolerance": "ISO 2768-mH",
+    "scale": "2:1",
+    "mass": "0.23 kg",
+    "roughness": "Ra 1.6",
+    "projection": "third"
+   },
+   "items": [
+    {
+     "field": "title",
+     "model": "SPACER BLOCK",
+     "value": "SPACER BLOCK",
+     "status": "confirmed",
+     "sheet": "SPACER BLOCK",
+     "alternatives": []
+    },
+    {
+     "field": "drawing_no",
+     "model": "MC-7637-33",
+     "value": "MC-7637-33",
+     "status": "confirmed",
+     "sheet": "MC-7637-33",
+     "alternatives": []
+    },
+    {
+     "field": "material",
+     "model": "EN AW-5083 H111",
+     "value": "EN AW-5083 H111",
+     "status": "confirmed",
+     "sheet": "EN AW-5083 H111",
+     "alternatives": []
+    },
+    {
+     "field": "finish",
+     "model": "NONE",
+     "value": "NONE",
+     "status": "confirmed",
+     "sheet": "NONE",
+     "alternatives": []
+    },
+    {
+     "field": "general_tolerance",
+     "model": "ISO 2768-mH",
+     "value": "ISO 2768-mH",
+     "status": "confirmed",
+     "sheet": "ISO 2768-mH",
+     "alternatives": []
+    },
+    {
+     "field": "scale",
+     "model": "2:1",
+     "value": "2:1",
+     "status": "confirmed",
+     "sheet": "2:1",
+     "alternatives": []
+    },
+    {
+     "field": "mass",
+     "model": "0.23 kg",
+     "value": "0.23 kg",
+     "status": "confirmed",
+     "sheet": "0.23 kg",
+     "alternatives": []
+    },
+    {
+     "field": "roughness",
+     "model": "Ra 1.6",
+     "value": "Ra 1.6",
+     "status": "confirmed",
+     "sheet": "Ra 1.6",
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 8.4
+  },
+  "read_dims": {
+   "raw": "<answer>[\"95\", \"45\", \"14\", \"20.5\", \"69\", \"17.5\", \"22\"]</answer>",
+   "model_answer": [
+    "95",
+    "45",
+    "14",
+    "20.5",
+    "69",
+    "17.5",
+    "22"
+   ],
+   "answer": [
+    "95",
+    "45",
+    "14",
+    "20.5",
+    "69",
+    "17.5",
+    "22"
+   ],
+   "items": [
+    {
+     "field": 0,
+     "model": "95",
+     "value": "95",
+     "status": "confirmed",
+     "sheet": "95",
+     "alternatives": []
+    },
+    {
+     "field": 1,
+     "model": "45",
+     "value": "45",
+     "status": "confirmed",
+     "sheet": "45",
+     "alternatives": []
+    },
+    {
+     "field": 2,
+     "model": "14",
+     "value": "14",
+     "status": "confirmed",
+     "sheet": "14",
+     "alternatives": []
+    },
+    {
+     "field": 3,
+     "model": "20.5",
+     "value": "20.5",
+     "status": "confirmed",
+     "sheet": "20.5",
+     "alternatives": []
+    },
+    {
+     "field": 4,
+     "model": "69",
+     "value": "69",
+     "status": "confirmed",
+     "sheet": "69",
+     "alternatives": []
+    },
+    {
+     "field": 5,
+     "model": "17.5",
+     "value": "17.5",
+     "status": "confirmed",
+     "sheet": "17.5",
+     "alternatives": []
+    },
+    {
+     "field": 6,
+     "model": "22",
+     "value": "22",
+     "status": "confirmed",
+     "sheet": "22",
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 4.5
+  },
+  "read_callouts": {
+   "raw": "<answer>[\"2X Ø6.6 THRU\", \"CSK Ø13.4 x 90°\", \"Ø30 H7 THRU\"]</answer>",
+   "model_answer": [
+    "2X Ø6.6 THRU",
+    "CSK Ø13.4 x 90°",
+    "Ø30 H7 THRU"
+   ],
+   "answer": [
+    "2X Ø6.6 THRU",
+    "CSK Ø13.4 x 90°",
+    "Ø30 H7 THRU"
+   ],
+   "items": [
+    {
+     "field": 0,
+     "model": "2X Ø6.6 THRU",
+     "value": "2X Ø6.6 THRU",
+     "status": "confirmed",
+     "sheet": "2X Ø6.6 THRU",
+     "alternatives": []
+    },
+    {
+     "field": 1,
+     "model": "CSK Ø13.4 x 90°",
+     "value": "CSK Ø13.4 x 90°",
+     "status": "confirmed",
+     "sheet": "CSK Ø13.4 x 90°",
+     "alternatives": []
+    },
+    {
+     "field": 2,
+     "model": "Ø30 H7 THRU",
+     "value": "Ø30 H7 THRU",
+     "status": "confirmed",
+     "sheet": "Ø30 H7 THRU",
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 4.5
+  },
+  "extract_holes": {
+   "raw": "<answer>[{\"kind\": \"csink\", \"count\": 2, \"dia\": 6.6, \"thread\": null, \"depth\": \"THRU\", \"csk_dia\": 13.4, \"fit\": null}, {\"kind\": \"cbore\", \"count\": 1, \"dia\": 7, \"thread\": null, \"depth\": \"THRU\", \"cbore_dia\": null, \"cbore_depth\": null, \"csk_dia\": null, \"fit\": \"H7\"}]</answer>",
+   "model_answer": [
+    {
+     "kind": "csink",
+     "count": 2,
+     "dia": 6.6,
+     "thread": null,
+     "depth": "THRU",
+     "csk_dia": 13.4,
+     "fit": null
+    },
+    {
+     "kind": "cbore",
+     "count": 1,
+     "dia": 7,
+     "thread": null,
+     "depth": "THRU",
+     "cbore_dia": null,
+     "cbore_depth": null,
+     "csk_dia": null,
+     "fit": "H7"
+    }
+   ],
+   "answer": [
+    {
+     "kind": "csink",
+     "count": 2,
+     "dia": 6.6,
+     "thread": null,
+     "depth": "THRU",
+     "csk_dia": 13.4,
+     "fit": null
+    },
+    {
+     "kind": "cbore",
+     "count": 1,
+     "dia": 7,
+     "thread": null,
+     "depth": "THRU",
+     "cbore_dia": null,
+     "cbore_depth": null,
+     "csk_dia": null,
+     "fit": "H7"
+    }
+   ],
+   "items": [
+    {
+     "field": "[0].dia",
+     "model": 6.6,
+     "value": 6.6,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "[0].csk_dia",
+     "model": 13.4,
+     "value": 13.4,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "[1].dia",
+     "model": 7,
+     "value": 7,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 7.2
+  },
+  "extract_envelope": {
+   "raw": "<answer>{\"type\": \"prismatic\", \"length\": 95, \"width\": 45, \"height\": 25}</answer>",
+   "model_answer": {
+    "type": "prismatic",
+    "length": 95,
+    "width": 45,
+    "height": 25
+   },
+   "answer": {
+    "type": "prismatic",
+    "length": 95,
+    "width": 45,
+    "height": 25
+   },
+   "items": [
+    {
+     "field": "length",
+     "model": 95,
+     "value": 95,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "width",
+     "model": 45,
+     "value": 45,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    },
+    {
+     "field": "height",
+     "model": 25,
+     "value": 25,
+     "status": "on sheet",
+     "sheet": null,
+     "alternatives": []
+    }
+   ],
+   "missed": [],
+   "seconds": 4.4
+  }
+ },
+ "status_counts": {
+  "confirmed": 18,
+  "on sheet": 6
+ },
+ "review": [],
+ "reader": {
+  "model": "deep1024/dimbench-rfq-qwen3-vl-4b-grpo",
+  "via": "hosted demo",
+  "date": "2026-12-15"
+ }
+}

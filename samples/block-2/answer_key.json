@@ -1,0 +1,116 @@
+{
+ "family": "block",
+ "projection": "first",
+ "title": {
+  "title": "MOUNTING PLATE",
+  "drawing_no": "RFQ-1140-45",
+  "revision": "B",
+  "material": "C45E",
+  "finish": "ZINC PLATED Fe/Zn 8",
+  "general_tolerance": "ISO 2768-mK",
+  "mass": "3.77 kg",
+  "roughness": "Ra 3.2",
+  "scale": "1:1"
+ },
+ "dims": [
+  "135",
+  "120",
+  "30",
+  "16.5",
+  "37.5",
+  "73.5",
+  "77",
+  "45",
+  "64"
+ ],
+ "callouts": [
+  "2X Ø10 THRU",
+  "2X M6x1-6H x 9 DEEP",
+  "4X C2"
+ ],
+ "holes": [
+  {
+   "kind": "plain",
+   "count": 2,
+   "dia": 10,
+   "thread": null,
+   "depth": "THRU",
+   "cbore_dia": null,
+   "cbore_depth": null,
+   "csk_dia": null,
+   "fit": null,
+   "pcd": null
+  },
+  {
+   "kind": "tapped",
+   "count": 2,
+   "dia": null,
+   "thread": "M6x1",
+   "depth": 9,
+   "cbore_dia": null,
+   "cbore_depth": null,
+   "csk_dia": null,
+   "fit": null,
+   "pcd": null
+  }
+ ],
+ "envelope": {
+  "type": "prismatic",
+  "length": 135,
+  "width": 120,
+  "height": 30
+ },
+ "profile": null,
+ "holes_3d": [
+  {
+   "kind": "plain",
+   "centres": [
+    [
+     16.5,
+     73.5
+    ],
+    [
+     54.0,
+     73.5
+    ]
+   ],
+   "dia": 10,
+   "depth": null,
+   "thread": null,
+   "thread_depth": null,
+   "cbore": null,
+   "csink": null,
+   "fit": null,
+   "pcd": null
+  },
+  {
+   "kind": "tapped",
+   "centres": [
+    [
+     77.0,
+     64.0
+    ],
+    [
+     122.0,
+     64.0
+    ]
+   ],
+   "dia": 5.0,
+   "depth": 12,
+   "thread": "M6x1",
+   "thread_depth": 9,
+   "cbore": null,
+   "csink": null,
+   "fit": null,
+   "pcd": null
+  }
+ ],
+ "params": {
+  "L": 135,
+  "W": 120,
+  "H": 30,
+  "chamfer": 2,
+  "pocket": null
+ },
+ "volume_mm3": 480576.37
+}

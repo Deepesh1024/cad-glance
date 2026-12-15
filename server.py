@@ -9,10 +9,12 @@ import urllib.error
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+from cadglance import dfm, estimate, library, rfq, shop, specs
 from cadglance.core import read as read_drawing
 from cadglance.model import KINDS, FixedClient, VLLMClient, _data_url
 
 MAX_BYTES = 50 * 1024 * 1024
+MAX_JSON_BYTES = 2 * 1024 * 1024
 ALLOWED_EXTS = {".pdf", ".png", ".jpg", ".jpeg"}
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 INDEX_PATH = os.path.join(BASE_DIR, "index.html")
@@ -22,9 +24,11 @@ class CADGlanceServer(ThreadingHTTPServer):
     allow_reuse_address = True
     daemon_threads = True
 
-    def __init__(self, server_address, handler_class, client, endpoint):
+    def __init__(self, server_address, handler_class, client, endpoint, shop_path=None, library_dir=None):
         self.client = client
         self.endpoint = endpoint
+        self.shop_path = shop_path
+        self.library_dir = library_dir  # None: the parts library is off (use this for any shared, hosted copy)
         super().__init__(server_address, handler_class)
 
 
@@ -62,10 +66,80 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(data)
             return
+        if path == "/shop":
+            self._send_json(200, {"shop": shop.load(self.server.shop_path),
+                                  "materials": list(shop.DEFAULT["materials"]),
+                                  "treatments": list(shop.DEFAULT["outside_processing"]),
+                                  "library": self.server.library_dir is not None})
+            return
         self._send_text(404, "Not found")
+
+    def _read_json(self):
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            length = 0
+        if length <= 0 or length > MAX_JSON_BYTES:
+            raise ValueError("Send a JSON body under 2 MB.")
+        body = json.loads(self.rfile.read(length).decode("utf-8"))
+        if not isinstance(body, dict):
+            raise ValueError("The JSON body must be an object.")
+        return body
+
+    def _analyze(self, body):
+        answers = body.get("answers") if isinstance(body.get("answers"), dict) else {}
+        settings = shop.load(self.server.shop_path, body.get("shop") if isinstance(body.get("shop"), dict) else None)
+        found = rfq.read(body.get("rfq_text") or "") if (body.get("rfq_text") or "").strip() else None
+        qty = body.get("quantities")
+        if not qty and found and found.get("quantities"):
+            qty = found["quantities"]
+        if isinstance(qty, list):
+            qty = [int(q) for q in qty if isinstance(q, (int, float)) and 0 < q < 10_000_000][:8] or None
+        else:
+            qty = None
+        material = body.get("material") if body.get("material") in settings["materials"] else None
+        tr = body.get("treatments")
+        tr = [t for t in tr if t in settings["outside_processing"]] if isinstance(tr, list) else None
+        if tr is None and found and found.get("treatments"):  # the RFQ's treatments are added to the drawing's
+            title = answers.get("read_title") if isinstance(answers.get("read_title"), dict) else {}
+            tr = sorted({t["value"] for t in found["treatments"]} | set(specs.treatments(title.get("finish"))))
+        est = estimate.estimate(answers, settings, material=material, quantities=qty, treatments=tr)
+        out = {"checks": dfm.check(answers, settings), "estimate": est, "quantities_from": "rfq" if (
+            found and found.get("quantities") and not body.get("quantities")) else "settings"}
+        if found is not None:
+            out["rfq"] = {"found": found, "compare": rfq.compare(found, answers)}
+        if self.server.library_dir is not None:
+            out["similar"] = library.match(answers, path=self.server.library_dir)
+        return out
 
     def do_POST(self):
         parsed = urllib.parse.urlparse(self.path)
+        if parsed.path in ("/analyze", "/library/save"):
+            try:
+                body = self._read_json()
+            except (ValueError, UnicodeDecodeError) as e:
+                self._send_text(400, f"Bad request: {e}")
+                return
+            if parsed.path == "/analyze":
+                try:
+                    self._send_json(200, self._analyze(body))
+                except Exception as e:
+                    self._send_text(500, f"Could not analyse: {e}")
+                return
+            if self.server.library_dir is None:
+                self._send_text(403, "The parts library is off on this server.")
+                return
+            if not isinstance(body.get("answers"), dict):
+                self._send_text(400, "Nothing to save: read a drawing first.")
+                return
+            thumb = body.get("thumbnail")
+            thumb = thumb if isinstance(thumb, str) and thumb.startswith("data:image/") and len(thumb) < 400_000 else None
+            pid = library.save(body.get("name"), body["answers"], thumbnail=thumb,
+                               notes=str(body.get("notes") or "")[:2000] or None,
+                               estimate=body.get("estimate") if isinstance(body.get("estimate"), dict) else None,
+                               path=self.server.library_dir)
+            self._send_json(200, {"id": pid})
+            return
         if parsed.path != "/read":
             self._send_text(404, "Not found")
             return
@@ -166,6 +240,9 @@ def main():
     p.add_argument("--endpoint", default="http://127.0.0.1:8001/v1", help="OpenAI-compatible vLLM endpoint")
     p.add_argument("--port", type=int, default=7860, help="Local port to bind on 127.0.0.1")
     p.add_argument("--replies", default=None, help="Path to saved replies JSON for offline testing")
+    p.add_argument("--shop", default=None, help="Shop settings JSON (rates and times); default ./shop.json if present")
+    p.add_argument("--library", default="library", help="Folder for the local parts library (default ./library)")
+    p.add_argument("--no-library", action="store_true", help="Turn the parts library off (for shared, hosted copies)")
     args = p.parse_args()
 
     if args.replies:
@@ -174,7 +251,8 @@ def main():
     else:
         client = VLLMClient(endpoint=args.endpoint)
 
-    srv = CADGlanceServer(("127.0.0.1", args.port), Handler, client, args.endpoint)
+    srv = CADGlanceServer(("127.0.0.1", args.port), Handler, client, args.endpoint, shop_path=args.shop,
+                          library_dir=None if args.no_library else args.library)
     print(f"CADGlance listening on http://127.0.0.1:{args.port}", file=sys.stderr, flush=True)
     try:
         srv.serve_forever()
