@@ -14,10 +14,5 @@ In this mode (`CADGLANCE_HOSTED=1`) every browser gets its own temporary workspa
 are read live, one question at a time, as background jobs the page polls; samples fall back to their recorded
 reading only if a question fails (for example when the GPU quota runs out).
 
-To update:
-
-```bash
-cd web && vercel deploy --prod            # the web app
-```
-
-and upload `cadglance/`, `api/` and `samples/` to the Space for the API.
+To update the web app, push to `main`: the Vercel project is connected to this repo with its Root Directory set to
+`web`, so every push builds and deploys it. For the API, upload `cadglance/`, `api/` and `samples/` to the Space.
