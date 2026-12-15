@@ -161,7 +161,9 @@ export function ReadPanel({ part, info, reading, onRead, onEdit, onFocusText, on
                   you corrected {Object.entries(part.memory_hints[k]).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([f, n]) => `${f.replace(/_/g, ' ')} ${n}×`).join(', ')} before
                 </span>
               )}
-              {det?.seconds !== undefined && <span className="muted small">{det.seconds}s</span>}
+              {reading?.kind === k && <span className="pill live"><span className="spinner" /> reading…</span>}
+              {det?.seconds !== undefined && reading?.kind !== k && <span className="muted small">{det.seconds}s</span>}
+              {det?.fallback && <span className="muted small" title="The reader was busy, so an earlier reading of this same sheet stands in. Re-read to try again.">earlier reading</span>}
               <span className="grow" />
               <button className="link small" onClick={() => { setEditing(editing === k ? null : k); setText(JSON.stringify(ans ?? null, null, 1)) }}>{editing === k ? 'Close' : 'Edit'}</button>
               {edited && <button className="link small" onClick={() => onEdit(k, null, true)}>Undo edit</button>}

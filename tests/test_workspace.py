@@ -147,3 +147,48 @@ def test_hosted_sessions_are_separate(monkeypatch):
     assert b.get(f"/api/parts/{pr['parts'][0]['id']}").status_code == 404
     monkeypatch.delenv("CADGLANCE_HOSTED")
     importlib.reload(appmod)
+
+
+def _poll(c, jid):
+    import time
+    for _ in range(200):
+        j = c.get(f"/api/jobs/{jid}").json()
+        if j["status"] != "running":
+            return j
+        time.sleep(0.05)
+    raise AssertionError("job did not finish")
+
+
+def test_hosted_live_reading_jobs(monkeypatch):
+    """Hosted: samples are read live in background jobs; a failed question falls back to the recorded reading."""
+    monkeypatch.setenv("CADGLANCE_HOSTED", "1")
+    monkeypatch.setenv("CADGLANCE_READER", "space")
+    import importlib
+
+    import api.app as appmod
+    importlib.reload(appmod)
+    from fastapi.testclient import TestClient
+
+    class Fake:
+        def ask(self, image, kind):
+            if kind == "read_title":
+                raise RuntimeError("GPU quota exceeded")
+            return '<answer>{"type": "prismatic", "length": 135, "width": 120, "height": 30}</answer>'
+
+    monkeypatch.setattr(appmod, "reader", lambda: Fake())
+    c = TestClient(appmod.app, base_url="https://testserver")
+    assert c.get("/api/info").json()["auto_read"] is True
+    pid = c.post("/api/projects/from-sample", json={"sample": "block-2"}).json()["parts"][0]["id"]
+    assert not (c.get(f"/api/parts/{pid}").json().get("reading") or {}).get("answers")  # nothing until read live
+
+    jid = c.post(f"/api/parts/{pid}/read/extract_envelope?background=1").json()["job"]
+    live = _poll(c, jid)
+    assert live["status"] == "done" and live["result"]["answer"]["height"] == 30 and not live["result"].get("fallback")
+    fb = _poll(c, c.post(f"/api/parts/{pid}/read/read_title?background=1").json()["job"])
+    assert fb["status"] == "done" and fb["result"]["fallback"] and fb["result"]["answer"]["title"]
+    ans = c.get(f"/api/parts/{pid}").json()["reading"]["answers"]
+    assert set(ans) == {"extract_envelope", "read_title"}  # both kept
+    other = TestClient(appmod.app, base_url="https://testserver")
+    assert other.get(f"/api/jobs/{jid}").status_code == 404  # another browser can't see this job
+    monkeypatch.delenv("CADGLANCE_HOSTED")
+    importlib.reload(appmod)

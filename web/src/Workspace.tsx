@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { api, money, KIND_LABEL } from './api'
+import { api, sleep, money, KIND_LABEL } from './api'
 import type { Analysis, Info, MeshData, Op, Part, Project } from './api'
 import Viewer3D from './Viewer3D'
 import type { Display, Label, Section, ViewerHandle, ViewName } from './Viewer3D'
@@ -37,7 +37,8 @@ export default function Workspace({ partId, project, info, onChanged, onDeleted 
   const [pinOp, setPinOp] = useState<Op | null>(null)
   const [page, setPage] = useState(1)
   const [focus, setFocus] = useState<Mark | null>(null)
-  const [reading, setReading] = useState<{ kind: string; done: number; total: number } | null>(null)
+  const [reading, setReading] = useState<{ kind: string; done: number; total: number; elapsed?: number } | null>(null)
+  const autoRead = useRef<Set<string>>(new Set())
   const [qs, setQs] = useState<QuoteSettings>({ material: '', quantities: '', treatments: null, qtyIndex: 0 })
   const [fb, setFb] = useState<FeedbackDraft | null>(null)
   const [analyzing, setAnalyzing] = useState(false)
@@ -130,19 +131,47 @@ export default function Workspace({ partId, project, info, onChanged, onDeleted 
     }
   }
 
-  const readAll = async (kinds?: string[]) => {
-    if (!part) return
-    const list = kinds || (info?.kinds || []).filter((k) => k !== 'extract_profile' || (an?.merged?.extract_envelope?.type ?? part.answers?.extract_envelope?.type) !== 'prismatic')
+  // one question at a time, each as a background job; the reading tab and the quote fill in as answers arrive
+  const readOne = async (kind: string, step: { done: number; total: number }) => {
+    const { job } = await api.readJob(partId, kind)
+    for (;;) {
+      await sleep(1000)
+      const j = await api.job(job)
+      if (j.status === 'done') return j
+      if (j.status === 'error') throw new Error(j.error || 'no answer')
+      setReading({ kind, ...step, elapsed: j.elapsed })
+    }
+  }
+
+  const readAll = async (kinds?: string[], p: Part | null = part) => {
+    if (!p) return
+    const type = an?.merged?.extract_envelope?.type ?? p.answers?.extract_envelope?.type ?? p.model?.features?.part_type
+    const list = kinds || (info?.kinds || []).filter((k) => k !== 'extract_profile' || type !== 'prismatic')
     setErr(null)
+    let ok = true
     for (let i = 0; i < list.length; i++) {
       setReading({ kind: list[i], done: i, total: list.length })
-      try { await api.read(partId, list[i]) } catch (e) { setErr(`${KIND_LABEL[list[i]]}: ${(e as Error).message}`); break }
+      try {
+        await readOne(list[i], { done: i, total: list.length })
+        await loadPart()
+        analyze(qs)
+      } catch (e) { setErr(`${KIND_LABEL[list[i]]}: ${(e as Error).message}`); ok = false; break }
     }
     setReading(null)
-    await loadPart()
+    const fresh = await loadPart()
     await analyze(qs)
     onChanged()
+    return ok ? fresh : null
   }
+
+  // hosted demo: a drawing nobody has read yet is read as soon as it is opened, and a drawing on its own gets its 3D model
+  useEffect(() => {
+    if (!part || !info?.auto_read || reading || !part.files?.drawing || autoRead.current.has(part.id)) return
+    if (Object.keys(part.reading?.answers || {}).length) return
+    autoRead.current.add(part.id)
+    readAll(undefined, part).then((p) => { if (p && !p.model) rebuild() })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [part, info])
 
   const rebuild = async () => {
     try {
@@ -209,6 +238,13 @@ export default function Workspace({ partId, project, info, onChanged, onDeleted 
             <button className="chip" onClick={() => setSection({ ...section, flip: !section.flip })}>Flip</button>
           </div>
         )}
+        {reading && (
+          <div className="reading-pill">
+            <span className="spinner" />
+            <span>Reading the drawing · <b>{KIND_LABEL[reading.kind]}</b> <span className="muted">{reading.done + 1} of {reading.total}</span></span>
+            {(reading.elapsed ?? 0) > 25 && <span className="muted small">the reader is starting up, this one takes a little longer</span>}
+          </div>
+        )}
         <div className={`stage-body ${view}`}>
           {hasModel && view !== '2d' && (
             <div className="pane pane3d">
@@ -247,7 +283,13 @@ export default function Workspace({ partId, project, info, onChanged, onDeleted 
             </div>
           )}
           {!hasModel && !hasSheet && <div className="empty-view">This part has no files yet.</div>}
-          {!hasModel && hasSheet && view === '2d' && (
+          {!hasModel && hasSheet && view === '2d' && reading && info?.auto_read && (
+            <div className="rebuild-cta">
+              <b>Building the 3D model</b>
+              <span>The drawing is being read; the part is modelled in 3D as soon as its size and profile are known.</span>
+            </div>
+          )}
+          {!hasModel && hasSheet && view === '2d' && !(reading && info?.auto_read) && (
             <div className="rebuild-cta">
               <b>No 3D model</b>
               <span>Build one from the drawing reading: turned parts come out exact, blocks get their size and every hole group.</span>

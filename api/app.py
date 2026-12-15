@@ -33,6 +33,7 @@ SAMPLES = os.path.join(ROOT, "samples")
 WEB = os.path.join(ROOT, "web", "dist")
 DATA = os.environ.get("CADGLANCE_DATA", os.path.join(ROOT, "workspace_data"))
 HOSTED = os.environ.get("CADGLANCE_HOSTED") == "1"
+AUTO_READ = HOSTED and os.environ.get("CADGLANCE_READER", "space") != "none"  # hosted: samples are read live when opened
 READER = os.environ.get("CADGLANCE_READER", "space")
 ISSUES = os.environ.get("CADGLANCE_ISSUES", "Deepesh1024/cad-glance")
 MAX_UPLOAD = 60 * 1024 * 1024
@@ -77,21 +78,57 @@ def get_store(request: Request, response: Response) -> Store:
 _client = {}
 
 
+_reader_lock = threading.Lock()
+_warm = {"state": "idle", "since": 0.0}
+
+
 def reader():
     if READER == "none":
         raise HTTPException(503, "No drawing reader is set up (CADGLANCE_READER=none).")
-    if READER not in _client:
-        from cadglance import model
-        if READER == "space":
-            _client[READER] = model.SpaceClient()
-        elif READER.startswith("vllm:"):
-            _client[READER] = model.VLLMClient(READER[5:])
-        else:
-            raise HTTPException(500, f"Unknown reader {READER!r}")
+    with _reader_lock:
+        if READER not in _client:
+            from cadglance import model
+            if READER == "space":
+                _client[READER] = model.SpaceClient(token=os.environ.get("HF_TOKEN") or None)
+            elif READER.startswith("vllm:"):
+                _client[READER] = model.VLLMClient(READER[5:])
+            else:
+                raise HTTPException(500, f"Unknown reader {READER!r}")
+            _warm.update(state="ready", since=time.time())
     return _client[READER]
 
 
+def set_reader(r):
+    """Used when this API runs inside the model's own Space: questions go straight to the model in this process."""
+    with _reader_lock:
+        _client[READER] = r
+    _warm.update(state="ready", since=time.time())
+
+
+def _warm_up():
+    try:
+        reader()
+    except Exception:
+        with _reader_lock:
+            _client.pop(READER, None)
+        _warm.update(state="error", since=time.time())
+
+
+@app.get("/api/warm")
+def warm():
+    """Wake the drawing reader up in the background (the first connection can take a minute)."""
+    if READER == "none":
+        return {"state": "off"}
+    if _warm["state"] in ("idle", "error") and not (_warm["state"] == "error" and time.time() - _warm["since"] < 20):
+        _warm.update(state="warming", since=time.time())
+        threading.Thread(target=_warm_up, daemon=True).start()
+    return {"state": _warm["state"]}
+
+
 def reader_info():
+    if READER == "space" and HOSTED:
+        return {"kind": "space", "label": "DimBench-RFQ 4B drawing reader",
+                "privacy": "Demo workspace: files are kept for this browser only and deleted after 6 hours. Please don't upload confidential drawings."}
     if READER == "space":
         return {"kind": "space", "label": "DimBench-RFQ 4B on the free hosted demo",
                 "privacy": "Drawings are sent to Hugging Face to be read. Use your own GPU for confidential drawings."}
@@ -228,7 +265,7 @@ def sample_rfq(s, k):
 
 @app.get("/api/info")
 def info():
-    return {"reader": reader_info(), "hosted": HOSTED, "kinds": KINDS, "issues_repo": ISSUES,
+    return {"reader": reader_info(), "hosted": HOSTED, "auto_read": AUTO_READ, "kinds": KINDS, "issues_repo": ISSUES,
             "materials": list(shop_mod.DEFAULT["materials"]), "treatments": list(shop_mod.DEFAULT["outside_processing"])}
 
 
@@ -287,7 +324,10 @@ def add_sample_part(st, prid, s, with_model=True):
         with open(rp, encoding="utf-8") as f:
             reading = json.load(f)
         reading["recorded"] = True
-        st.set_part(pid, reading=reading)
+        if AUTO_READ:  # read live by the model when opened; the recorded reading only stands in if a question fails
+            shutil.copy(rp, os.path.join(st.part_dir(pid), "fallback_reading.json"))
+        else:
+            st.set_part(pid, reading=reading)
     return pid
 
 
@@ -417,22 +457,83 @@ def part_file(pid: str, name: str, st: Store = Depends(get_store)):
     return FileResponse(path)
 
 
+_jobs, _jobs_lock = {}, threading.Lock()
+
+
 @app.post("/api/parts/{pid}/read/{kind}")
-def read_kind(pid: str, kind: str, page: int = 1, st: Store = Depends(get_store)):
-    """Ask the model one question about the drawing and check its answer against the sheet's own text."""
-    from cadglance.core import read
+def read_kind(pid: str, kind: str, page: int = 1, background: int = 0, st: Store = Depends(get_store)):
+    """Ask the model one question about the drawing and check its answer against the sheet's own text.
+    With background=1 it returns a job id at once; poll /api/jobs/{id} for the answer."""
     p = _need(st.part(pid))
     if kind not in KINDS:
         raise HTTPException(404, "Unknown question")
-    name = (p.get("files") or {}).get("drawing")
-    if not name:
+    if not (p.get("files") or {}).get("drawing"):
         raise HTTPException(400, "Add a drawing (PDF or image) to read.")
+    if not background:
+        return _read(st, pid, kind, page)
+    jid = uuid.uuid4().hex[:12]
+    with _jobs_lock:
+        now = time.time()
+        for k in [k for k, j in _jobs.items() if now - j["started"] > 3600]:
+            del _jobs[k]
+        _jobs[jid] = {"status": "running", "kind": kind, "part": pid, "store": st.root, "started": now}
+
+    def run():
+        try:
+            out = _read(st, pid, kind, page)
+        except Exception as e:
+            out = _fallback(st, pid, kind)
+            if out is None:
+                msg = e.detail if isinstance(e, HTTPException) else str(e)
+                _jobs[jid].update(status="error", error=msg)
+                return
+        _jobs[jid].update(status="done", result=out)
+
+    threading.Thread(target=run, daemon=True).start()
+    return {"job": jid, "status": "running"}
+
+
+@app.get("/api/jobs/{jid}")
+def job(jid: str, st: Store = Depends(get_store)):
+    j = _jobs.get(jid)
+    if not j or j["store"] != st.root:
+        raise HTTPException(404, "No such job")
+    return {k: v for k, v in j.items() if k != "store"} | {"elapsed": round(time.time() - j["started"], 1)}
+
+
+def _fallback(st, pid, kind):
+    """The recorded reading of a sample stands in for a question the live reader could not answer."""
+    path = os.path.join(st.part_dir(pid), "fallback_reading.json")
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        rec = json.load(f)
+    if kind not in (rec.get("answers") or {}):
+        return None
+    p = st.part(pid)
+    reading = p.get("reading") or {"answers": {}, "details": {}}
+    for k in ("source", "page", "pages", "text_source", "snapped"):
+        reading.setdefault(k, rec.get(k))
+    reading.update(reader=reader_info()["label"], date=time.strftime("%Y-%m-%d"))
+    reading["answers"][kind] = rec["answers"][kind]
+    reading["details"][kind] = dict(rec["details"][kind], fallback=True)
+    reading["status_counts"] = _counts(reading)
+    st.set_part(pid, reading=reading)
+    return {"kind": kind, "answer": rec["answers"][kind], "detail": reading["details"][kind],
+            "seconds": rec["details"][kind].get("seconds"), "fallback": True}
+
+
+def _read(st, pid, kind, page):
+    from cadglance.core import read
+    p = _need(st.part(pid))
+    name = (p.get("files") or {}).get("drawing")
     try:
         result, _ = read(os.path.join(st.part_dir(pid), name), reader(), kinds=[kind], page=page)
     except HTTPException:
         raise
     except Exception as e:
         raise HTTPException(502, f"The reader did not answer: {e}")
+    p = _need(st.part(pid))  # re-read: other questions may have finished while this one ran
     reading = p.get("reading") or {}
     if reading.get("recorded") or reading.get("source") != name or reading.get("page") != page:
         reading = {"answers": {}, "details": {}}

@@ -5,6 +5,7 @@ export type Json = any // eslint-disable-line @typescript-eslint/no-explicit-any
 export interface Info {
   reader: { kind: string; label: string; privacy: string | null }
   hosted: boolean
+  auto_read?: boolean
   kinds: string[]
   issues_repo: string
   materials: string[]
@@ -146,8 +147,16 @@ async function call<T>(method: string, url: string, body?: unknown): Promise<T> 
     } catch { /* not JSON */ }
     throw new Error(msg)
   }
-  return r.json() as Promise<T>
+  try {
+    return (await r.json()) as T
+  } catch {
+    throw new Error('starting') // the server answered with a page, not data: it is still starting up
+  }
 }
+
+export const sleep = (ms: number) => new Promise((res) => setTimeout(res, ms))
+
+export interface Job { status: 'running' | 'done' | 'error'; kind: string; elapsed: number; error?: string; result?: Json }
 
 export const api = {
   info: () => call<Info>('GET', '/api/info'),
@@ -177,6 +186,9 @@ export const api = {
   deletePart: (id: string) => call<{ ok: boolean }>('DELETE', `/api/parts/${id}`),
   mesh: (id: string) => call<MeshData>('GET', `/api/parts/${id}/mesh`),
   read: (id: string, kind: string) => call<Json>('POST', `/api/parts/${id}/read/${kind}`),
+  readJob: (id: string, kind: string) => call<{ job: string }>('POST', `/api/parts/${id}/read/${kind}?background=1`),
+  job: (jid: string) => call<Job>('GET', `/api/jobs/${jid}`),
+  warm: () => call<{ state: string }>('GET', '/api/warm'),
   editAnswer: (id: string, kind: string, answer: Json, revert = false) =>
     call<Part>('PUT', `/api/parts/${id}/answers/${kind}`, { answer, revert }),
   rebuild: (id: string) => call<Part>('POST', `/api/parts/${id}/rebuild`),

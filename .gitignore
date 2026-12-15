@@ -8,3 +8,5 @@ workspace_data/
 web/node_modules/
 web/dist/
 .pytest_cache/
+.vercel
+web/.vercel/

@@ -1,5 +1,7 @@
 # CADGlance
 
+**Try it: [cadglance.vercel.app](https://cadglance.vercel.app)** (no sign-up; open a sample or drop in your own files)
+
 CADGlance is an open-source RFQ workspace for machine shops. You give it a customer's STEP model, their PDF drawing, or both. It reads the drawing with a 4B vision model trained on machining drawings, measures the model with OpenCascade, checks the two against each other and builds a quote. Each line of the quote is tied to the faces it machines, so you can hover "Drill 2× Ø10 THRU" and see those two holes light up on the part.
 
 ![Hovering a routing line in the quote lights up the faces it machines](docs/screenshots/quote-hover.png)
@@ -60,7 +62,7 @@ Other settings: `CADGLANCE_DATA` (where the workspace is stored), `CADGLANCE_ISS
 
 ### Hosted demo
 
-The `Dockerfile` builds the hosted version for a Hugging Face Docker Space (port 7860, `CADGLANCE_HOSTED=1`, `CADGLANCE_READER=space`).
+[cadglance.vercel.app](https://cadglance.vercel.app) runs the web app on Vercel and this API inside the model's Hugging Face Space; see [deploy/README.md](deploy/README.md). The `Dockerfile` builds the same thing as one container (port 7860, `CADGLANCE_HOSTED=1`, `CADGLANCE_READER=space`) for any Docker host.
 
 ## Samples
 

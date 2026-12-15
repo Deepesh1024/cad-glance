@@ -338,3 +338,24 @@ code.block { display: block; background: #f4f5f7; border-radius: 6px; padding: 6
   .workspace { grid-template-columns: 1fr; grid-template-rows: 60vh auto; overflow: auto; }
   .mem-grid, .shop-grid { grid-template-columns: 1fr; }
 }
+
+/* live reading */
+.spinner { width: 12px; height: 12px; border-radius: 50%; border: 2px solid rgba(255,122,26,.25); border-top-color: var(--accent); display: inline-block; animation: spin .8s linear infinite; flex: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.reading-pill { position: absolute; left: 50%; transform: translateX(-50%); top: 112px; z-index: 6; display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid rgba(255,122,26,.35); border-radius: 999px; padding: 7px 16px; box-shadow: 0 6px 20px rgba(20,22,27,.12); font-size: 13px; white-space: nowrap; animation: pill-in .25s ease-out; }
+@keyframes pill-in { from { opacity: 0; transform: translate(-50%, -6px); } }
+.pill.live { background: #fff1e6; color: var(--accent-ink); display: inline-flex; align-items: center; gap: 5px; }
+.stage { position: relative; }
+/* warm-up screen */
+.splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #14161b; color: #e8eaee; }
+.splash-box { text-align: center; max-width: 420px; padding: 24px; }
+.splash-logo { width: 56px; height: 56px; margin: 0 auto 18px; animation: float 2.4s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-6px) rotate(8deg); } }
+.splash h1 { font-size: 20px; margin: 0 0 6px; }
+.splash p { color: #9aa1ad; margin: 0; font-size: 14px; }
+.splash-bar { height: 3px; background: rgba(255,255,255,.08); border-radius: 2px; overflow: hidden; margin: 22px auto 0; width: 220px; }
+.splash-bar i { display: block; height: 100%; width: 40%; background: var(--accent); border-radius: 2px; animation: slide 1.4s ease-in-out infinite; }
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.dot.warming { background: #f2b84b !important; animation: pulse 1.2s ease-in-out infinite; }
+.dot.ready { background: #2fb36b !important; }
+@keyframes pulse { 50% { opacity: .35; } }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { api, ago } from './api'
+import { api, sleep, ago } from './api'
 import type { Info, Project, Sample } from './api'
 import ProjectView from './ProjectView'
 import MemoryPage from './MemoryPage'
@@ -28,14 +28,43 @@ export default function App() {
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
+  const [starting, setStarting] = useState(false)
+  const [warm, setWarm] = useState('idle')
+
   const refresh = useCallback(() => api.projects().then(setProjects).catch(() => {}), [])
   useEffect(() => {
     const on = () => setRoute(parse())
     window.addEventListener('hashchange', on)
-    api.info().then(setInfo).catch((e) => setError(String(e.message || e)))
-    api.samples().then((s) => setSamples(s.samples)).catch(() => {})
-    refresh()
-    return () => window.removeEventListener('hashchange', on)
+    let alive = true
+    // the server may be asleep: keep knocking (with a calm loading screen) until it answers
+    const boot = async () => {
+      for (let i = 0; alive; i++) {
+        try {
+          const inf = await api.info()
+          if (!alive) return
+          setInfo(inf); setStarting(false)
+          api.samples().then((s) => setSamples(s.samples)).catch(() => {})
+          refresh()
+          if (inf.reader.kind !== 'none') wakeReader()
+          return
+        } catch {
+          if (i > 0) setStarting(true)
+          await sleep(Math.min(1500 + i * 500, 5000))
+        }
+      }
+    }
+    const wakeReader = async () => {
+      for (let i = 0; alive && i < 120; i++) {
+        try {
+          const w = await api.warm()
+          setWarm(w.state)
+          if (w.state === 'ready' || w.state === 'off') return
+        } catch { /* keep trying */ }
+        await sleep(4000)
+      }
+    }
+    boot()
+    return () => { alive = false; window.removeEventListener('hashchange', on) }
   }, [refresh])
 
   const openSample = async (ids: string[], withModel = true) => {
@@ -89,12 +118,23 @@ export default function App() {
         <div className="side-foot">
           {info && (
             <div className="reader-chip" title={info.reader.privacy || ''}>
-              <span className={`dot ${info.reader.kind}`} /> {info.reader.label}
+              <span className={`dot ${info.reader.kind} ${info.hosted ? (warm === 'ready' ? 'ready' : 'warming') : ''}`} />
+              <span>{info.reader.label}{info.hosted && <span className="muted"> · {warm === 'ready' ? 'ready' : 'warming up'}</span>}</span>
             </div>
           )}
-          {info?.hosted && <p className="muted small">Demo: this workspace is yours alone and is deleted after a few hours.</p>}
+          {info?.hosted && <p className="muted small">Demo workspace: yours alone, cleared after 6 hours.</p>}
         </div>
       </aside>
+      {!info && starting && (
+        <div className="splash">
+          <div className="splash-box">
+            <svg className="splash-logo" viewBox="0 0 48 48"><path d="M24 6 40 15v18L24 42 8 33V15z" fill="none" stroke="#ff7a1a" strokeWidth="2.2" strokeLinejoin="round" /><path d="M8 15l16 9 16-9M24 24v18" fill="none" stroke="#ff7a1a" strokeWidth="2.2" strokeLinejoin="round" /></svg>
+            <h1>Starting your workspace</h1>
+            <p>Loading the 3D engine and the drawing reader. This takes up to a minute the first time.</p>
+            <div className="splash-bar"><i /></div>
+          </div>
+        </div>
+      )}
       <main className="main">
         {error && <div className="toast error" onClick={() => setError(null)}>{error}</div>}
         {busy && <div className="toast">{busy}</div>}
@@ -149,7 +189,9 @@ function Home({ samples, projects, info, onSample, onFiles }: {
       <section className="samples">
         <div className="section-head">
           <h2>Samples</h2>
-          <p className="muted">Each has a STEP model, a vector PDF drawing and a reading made by the real model, mistakes included. Open one with its 3D model, or as a drawing only to try the 2D-to-3D rebuild.</p>
+          <p className="muted">{info?.auto_read
+            ? 'Each has a STEP model and a vector PDF drawing. Open one and the model reads the drawing live, then checks it against the 3D part. Open it as a drawing only to watch it rebuilt in 3D.'
+            : 'Each has a STEP model, a vector PDF drawing and a reading made by the real model, mistakes included. Open one with its 3D model, or as a drawing only to try the 2D-to-3D rebuild.'}</p>
         </div>
         {(['block', 'shaft', 'flange'] as const).map((f) => (
           <div key={f} className="sample-row">
