@@ -354,7 +354,9 @@ const Viewer3D = forwardRef<ViewerHandle, Props>(function Viewer3D(p, ref) {
         const b = placed[j]
         if (Math.abs(a.x - b.x) < Math.max(a.w, b.w) && Math.abs(a.y - b.y) < b.h + 3) a.y = b.y + b.h + 3
       }
-      a.el.style.transform = `translate(${a.x}px, ${a.y}px)`
+      // keep the whole label inside the pane (the tag sits 10px right of and 12px above its anchor)
+      const x = Math.max(-6, Math.min(a.x, w - a.w - 14)), y = Math.max(16, Math.min(a.y, h - a.h))
+      a.el.style.transform = `translate(${x}px, ${y}px)`
     }
     if (s.measure.length === 2) {
       const mid = s.measure[0].clone().add(s.measure[1]).multiplyScalar(0.5)

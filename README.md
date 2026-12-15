@@ -2,6 +2,8 @@
 
 CADGlance is an open-source RFQ workspace for machine shops. You give it a customer's STEP model, their PDF drawing, or both. It reads the drawing with a 4B vision model trained on machining drawings, measures the model with OpenCascade, checks the two against each other and builds a quote. Each line of the quote is tied to the faces it machines, so you can hover "Drill 2× Ø10 THRU" and see those two holes light up on the part.
 
+![Hovering a routing line in the quote lights up the faces it machines](docs/screenshots/quote-hover.png)
+
 ## What it does
 
 - **Measures the 3D model.** STEP files are read as B-rep. Holes are grouped by axis and size, with depth, through or blind, counterbore, countersink and bolt circle. Turned parts get their diameter profile, grooves and cross holes, and milled pockets get depth and volume. On the 8 sample parts every one of these matches the generator's answer key exactly (`tests/`). STL files give the envelope, volume and area only.
@@ -13,6 +15,17 @@ CADGlance is an open-source RFQ workspace for machine shops. You give it a custo
 - **Remembers.** RFQs, parts, quote versions and every correction live in one SQLite file. Fields you correct often are flagged on new parts. Similar earlier parts are shown with their differences. Feedback can be turned into a pre-filled GitHub issue, which you review and submit yourself; nothing is posted for you.
 
 Rates, setup times and material prices are **example values** (`cadglance/shop.py`), not market prices. Put in your own on the Shop rates page before you trust a number.
+
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Cross-check of drawing against model](docs/screenshots/cross-check.png) | ![Part coloured by the cost of each feature](docs/screenshots/cost.png) |
+| **Cross-check.** The reading said M6x1.6, M10 and a 77 mm stock height; the model says M6x1, a plain Ø10 and 30 mm. Each disagreement is listed and coloured on the part. | **Colour by cost.** Every feature is shaded by what it costs at the chosen quantity, next to the routing and the quantity breaks. |
+| ![Shaft rebuilt in 3D from its drawing](docs/screenshots/rebuilt-from-drawing.png) | ![The model's reading of the drawing, checked against the PDF text](docs/screenshots/reading.png) |
+| **2D to 3D.** Opened as a drawing only, the shaft is rebuilt from the profile the model read, then quoted from that model. | **Reading.** Each answer is checked against the PDF's own text; green dots are values found on the sheet. Any answer can be edited or re-read. |
+
+![Start page with the sample parts](docs/screenshots/home.png)
 
 ## Run it locally
 
