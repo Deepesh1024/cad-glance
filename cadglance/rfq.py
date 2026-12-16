@@ -101,7 +101,9 @@ def read(text):
         if found["material"] is None and (named or spelled):
             cls = specs.material_class(re.sub(r"(?i)material", "", sent))
             if cls:
-                found["material"] = {"class": cls, "grades": sorted(specs.grades(sent)), "source": sent}
+                # quantities and drawing numbers in the same sentence ("OP0-MECH-003 in 100 pcs") are not grades
+                named = specs.grades(re.sub(r"\b\w+(?:-\w+){2,}\b", " ", sent)) - {str(q) for q in found["quantities"]}
+                found["material"] = {"class": cls, "grades": sorted(named), "source": sent}
         for tr in specs.treatments(sent):
             if tr not in [x["value"] for x in found["treatments"]]:
                 found["treatments"].append({"value": tr, "source": sent})

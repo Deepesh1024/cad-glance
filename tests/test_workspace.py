@@ -216,3 +216,76 @@ def test_read_drops_plain_dims_and_lists_them_for_review():
     assert ".250" not in out["answers"]["read_callouts"] and "70.4" not in out["answers"]["read_callouts"]
     assert d["dropped"] == [".250", "70.4"]
     assert [r["model"] for r in out["review"] if r["status"] == "dropped as a dimension"] == [".250", "70.4"]
+
+
+def _texts(*lines):
+    from cadglance.ingest import Text
+    return [Text(s, (0.1, 0.1 * i, 0.2, 0.1 * i + 0.05), "line") for i, s in enumerate(lines, 1)]
+
+
+def test_depth_mark_read_as_tolerance_is_corrected():
+    from cadglance.snap import Index
+    ix = Index(_texts("Motor recess Ø10.6 ↓0.5 at (28.0, 15.5)", "Depth ±0.05", "Ø6 ↧4", "2.0 ±0.1"))
+    v, st, sheet, _ = ix.snap("Motor recess Ø10.6 ±0.5 at (28.0, 15.5)")
+    assert (v, st) == ("Motor recess Ø10.6 ↓0.5 at (28.0, 15.5)", "corrected")
+    assert ix.snap("Ø6 ±4")[:2] == ("Ø6 ↧4", "corrected")
+    assert ix.snap("2.0 ±0.1")[:2] == ("2.0 ±0.1", "confirmed")  # a real tolerance is left alone
+
+
+def test_cut_off_list_is_salvaged():
+    from cadglance.text import salvage_list
+    assert salvage_list('<answer>\n["70.4", "2.0 ±0.05", "0.5", "0.5", "0.5", "0.') == ["70.4", "2.0 ±0.05", "0.5"]
+    assert salvage_list('<answer>["70.4"]</answer>') is None
+    assert salvage_list('<answer>[{"dia": 4, "x": "a') is None
+    assert salvage_list("no answer") is None
+
+
+def test_corner_radii_and_slot_ends_are_not_holes(tmp_path):
+    import cadquery as cq
+    from cadglance.cad import brep
+    part = (cq.Workplane("XY").box(80, 50, 12).faces(">Z").workplane().rect(60, 30).cutBlind(-6)
+            .edges("|Z").edges(cq.selectors.BoxSelector((-31, -16, -1), (31, 16, 7))).fillet(4)
+            .faces(">Z").workplane(origin=(0, 20, 0)).slot2D(12, 4).cutThruAll()
+            .faces(">Z").workplane(origin=(35, 0, 0)).hole(5))
+    f = brep.features(part.val())
+    assert [(h["count"], h["dia"]) for h in f["holes"]] == [(1, 5.0)]
+    assert [p["depth"] for p in f["pockets"]] == [6.0]
+
+
+def test_side_hole_gets_its_own_setup_and_thru_thread_is_flagged():
+    import cadquery as cq
+    from cadglance import shop, workspace
+    from cadglance.cad import brep
+    part = (cq.Workplane("XY").box(80, 50, 20).faces(">Z").workplane().rect(60, 30, forConstruction=True).vertices()
+            .hole(5, 10).faces(">Y").workplane(centerOption="CenterOfBoundBox").hole(6))
+    f = brep.features(part.val())
+    out = workspace.analyze({"extract_holes": [{"kind": "tapped", "count": 4, "dia": None, "thread": "M6",
+                                                "depth": "THRU"}]}, f, shop.load(None), quantities=[1])
+    assert sum("set up on the side" in o["name"] for o in out["estimate"]["routing"]) == 1
+    assert any("read as THRU off the drawing, 10 mm blind" in a["note"] for a in out["agreement"])
+
+
+def test_finish_named_in_the_rfq_is_quoted():
+    from cadglance import shop, workspace
+    out = workspace.analyze({"extract_envelope": {"type": "prismatic", "length": 80, "width": 48, "height": 12.6}},
+                            shop=shop.load(None), rfq_text="Please quote 10 / 100 pcs, black anodize Type II.")
+    assert [o["name"] for o in out["estimate"]["outside"]] == ["anodise"]
+    assert [b["qty"] for b in out["estimate"]["breaks"]] == [10, 100]
+
+
+def test_rectangle_of_holes_is_not_a_bolt_circle():
+    import cadquery as cq
+    from cadglance.cad import brep
+    def pcd(x, y):
+        p = cq.Workplane("XY").box(80, 80, 10).faces(">Z").workplane().rect(x, y, forConstruction=True).vertices().hole(5)
+        return brep.features(p.val())["holes"][0]["pcd"]
+    assert pcd(60, 30) is None
+    assert round(pcd(40, 40), 2) == 56.57
+
+
+def test_rfq_quantities_and_drawing_numbers_are_not_grades():
+    from cadglance import rfq
+    f = rfq.read("Please quote the shell (OP0-MECH-003 Rev B), aluminium 6061-T6, in 1 / 10 / 100 / 1000 pcs.")
+    assert f["material"]["grades"] == ["3.3211"]  # 6061
+    assert f["quantities"] == [1, 10, 100, 1000]
+    assert rfq.read("20 pcs in AISI 303 stainless.")["material"]["grades"]

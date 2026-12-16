@@ -12,6 +12,7 @@ def analyze(reading=None, features=None, shop=None, material=None, quantities=No
         merged["_model"] = True
         if features["part_type"] == "prismatic":
             merged["_pockets"] = features.get("pockets") or []
+            merged["_marking"] = features.get("marking")
         else:
             merged["_volume_mm3"] = features["volume_mm3"]
     found = rfq.read(rfq_text) if rfq_text and rfq_text.strip() else None
@@ -22,7 +23,7 @@ def analyze(reading=None, features=None, shop=None, material=None, quantities=No
         qty_from = "shop default"
     title = merged.get("read_title") if isinstance(merged.get("read_title"), dict) else {}
     if treatments is None and found and found.get("treatments"):
-        treatments = sorted(set(specs.treatments(title.get("finish"))) | set(found["treatments"]))
+        treatments = sorted(set(specs.treatments(title.get("finish"))) | {x["value"] for x in found["treatments"]})
     est = estimate.estimate(merged, shop, material=material, quantities=quantities, treatments=treatments)
     est = merge.attach_faces(est, merged, features)
     costs = merge.face_costs(est, features["face_area"], qty_index) if features and "routing" in est else {}

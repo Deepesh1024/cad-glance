@@ -24,6 +24,21 @@ def parse_json(text):
     return None
 
 
+def salvage_list(text):
+    """The complete strings of a list reply that was cut off (the model can repeat one value until it runs out of
+    tokens), with the repeated tail reduced to one. None when the reply is not a cut-off list of strings."""
+    t = text or ""
+    if "</answer>" in t or "<answer>" not in t:
+        return None
+    body = t.rsplit("<answer>", 1)[1]
+    if "[" not in body or "{" in body:
+        return None
+    out = [json.loads(m) for m in re.findall(r'"(?:[^"\\\n]|\\.)*"(?=\s*(?:,|\]|$))', body.split("[", 1)[1])]
+    while len(out) > 1 and out[-1] == out[-2]:
+        out.pop()
+    return out or None
+
+
 def norm(s):
     """Printed strings compare after case folding and removing spaces, with common spellings unified."""
     s = str(s).upper()

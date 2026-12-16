@@ -39,6 +39,24 @@ def _geometry(a):
     return None, None, None
 
 
+def _side_holes(holes, pockets):
+    """Hole groups drilled from another side than the one most features are on: {axis: [hole index]}. Needs the 3D
+    model, which knows each hole's direction."""
+    count, by = {}, {}
+    for i, h in enumerate(holes or []):
+        d = h.get("_dir") if isinstance(h, dict) else None
+        if not d:
+            continue
+        ax = "XYZ"[max(range(3), key=lambda k: abs(d[k]))]
+        count[ax] = count.get(ax, 0) + int(specs.num(h.get("count")) or 1)
+        by.setdefault(ax, []).append(i)
+    for p in pockets or []:
+        ax = p["axis"][-1].upper()
+        count[ax] = count.get(ax, 0) + 1
+    main = max(count, key=count.get, default=None)
+    return {ax: i for ax, i in by.items() if ax != main}
+
+
 def _hole_ops(holes, through, shop, tf, out_tight):
     """Drilling, tapping, counterboring, countersinking and reaming lines for the hole groups."""
     c, lim = shop["cycle"], shop["limits"]
@@ -127,6 +145,10 @@ def estimate(answers, shop, material=None, quantities=None, treatments=None):
                        f"{area:.0f} cm² of faces ÷ {c['face_mill_cm2_per_min']:g} cm²/min × {tf:g} + 2 × "
                        f"{c['handling_min']:g} min handling", [gsrc]))
         hole_ops, n_holes = _hole_ops(a.get("extract_holes"), through, shop, tf, tight)
+        for ax, idx in sorted(_side_holes(a.get("extract_holes"), a.get("_pockets")).items()):
+            ops.append(_op(f"Mill: set up on the side for holes along {ax}", "mill", shop["setup_minutes"]["mill"],
+                           c["handling_min"], f"1 extra setup + {c['handling_min']:g} min handling",
+                           [f"extract_holes[{i}]" for i in idx]))
         ops += hole_ops
         if a.get("extract_holes") and not a.get("_model"):
             assumptions.append(f"Through holes drilled through the thinnest direction ({through:g} mm).")
@@ -142,6 +164,9 @@ def estimate(answers, shop, material=None, quantities=None, treatments=None):
         else:
             not_included.append("Contours, slots open on a side and 3D surfaces: only flat-floored pockets are "
                                 "costed from the 3D model.")
+            if a.get("_marking"):
+                not_included.append(f"Engraving or laser marking {a['_marking']['depth']:g} mm deep, found on the 3D "
+                                    "model: add its time or price by hand.")
     else:
         D = next((b for b in st["bar_sizes_mm"] if b >= g["max_dia"] + st["bar_allowance_mm"]), None)
         if D is None:

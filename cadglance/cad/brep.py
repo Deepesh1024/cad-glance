@@ -14,12 +14,18 @@ import math
 from collections import defaultdict
 
 import cadquery as cq
+from OCP.BRep import BRep_Tool
 from OCP.BRepAdaptor import BRepAdaptor_Surface
 from OCP.BRepTools import BRepTools
+from OCP.gp import gp_Dir, gp_Lin, gp_Pnt
+from OCP.IntCurvesFace import IntCurvesFace_ShapeIntersector
+from OCP.TopAbs import TopAbs_Orientation
+from OCP.TopLoc import TopLoc_Location
 
 TOL = 1e-3
+MARK_DEPTH, MARK_AREA = 0.2, 20.0  # mm, mm²: a floor this shallow and small is engraving
 # ISO metric coarse tap drills (mm) -> thread
-TAP_DRILLS = {2.5: "M3", 3.3: "M4", 4.2: "M5", 5.0: "M6", 6.8: "M8", 8.5: "M10", 10.2: "M12", 12.0: "M14",
+TAP_DRILLS = {1.6: "M2", 2.05: "M2.5", 2.5: "M3", 3.3: "M4", 4.2: "M5", 5.0: "M6", 6.8: "M8", 8.5: "M10", 10.2: "M12", 12.0: "M14",
               14.0: "M16", 17.5: "M20"}
 
 
@@ -34,16 +40,35 @@ def _r(v, n=3):
 
 # ------------------------------------------------------------------------------------------ mesh for the viewer
 
+def _triangles(face):
+    """(vertices, triangles) of a meshed face, read by index. cadquery's tessellate loops over C++ iterators, which
+    costs about 12 ms a face: 12 s on a part with engraved text."""
+    loc = TopLoc_Location()
+    poly = BRep_Tool.Triangulation_s(face.wrapped, loc)
+    if poly is None:
+        return [], []
+    tr = loc.Transformation()
+    verts = [_vec(poly.Node(i).Transformed(tr)) for i in range(1, poly.NbNodes() + 1)]
+    rev = face.wrapped.Orientation() == TopAbs_Orientation.TopAbs_REVERSED
+    tris = []
+    for i in range(1, poly.NbTriangles() + 1):
+        t = poly.Triangle(i)
+        a, b, c = t.Value(1) - 1, t.Value(2) - 1, t.Value(3) - 1
+        tris.append((a, c, b) if rev else (a, b, c))
+    return verts, tris
+
+
 def mesh(shape):
     """{"faces": [{"id", "type", "positions": [x,y,z,...], "indices": [...]}], "edges": [[x,y,z,...], ...], "bbox"}"""
     bb = shape.BoundingBox()
     diag = math.dist((bb.xmin, bb.ymin, bb.zmin), (bb.xmax, bb.ymax, bb.zmax))
     tol = max(0.005, diag * 4e-4)
+    shape.mesh(tol, 0.15)
     faces = []
     for i, f in enumerate(shape.Faces()):
-        verts, tris = f.tessellate(tol, 0.15)
+        verts, tris = _triangles(f)
         faces.append({"id": i, "type": f.geomType().lower(),
-                      "positions": [_r(c, 3) for v in verts for c in (v.x, v.y, v.z)],
+                      "positions": [_r(c, 3) for v in verts for c in v],
                       "indices": [k for t in tris for k in t]})
     edges = []
     for e in shape.Edges():
@@ -114,6 +139,7 @@ def _face_info(i, f):
     ts = [_dot(_vec_v(v), d) for v in f.Vertices()] or [k]
     if t == "CYLINDER":
         info["radius"] = g.Radius()
+        info["sweep"] = math.degrees(abs(u1 - u0))
         # the cylinder's v parameter runs along its own axis from its location
         sgn = 1 if _dot(_vec(ax.Direction()), d) > 0 else -1
         ts = [k + sgn * v0, k + sgn * v1]
@@ -209,11 +235,27 @@ def features(shape):
         used = {i for g in out["holes"] for i in g["faces"]}
         axes = [(h["base"], h["dir"], max([h["dia"], (h["cbore"] or {}).get("dia", 0), (h["csink"] or {}).get("dia", 0)])
                  / 2 + 0.01) for h in holes]
-        out["pockets"] = _pockets(shape, faces, [f for f in infos if f["id"] not in used and not _on_hole(f, axes)], bb)
+        found = _pockets(shape, faces, [f for f in infos if f["id"] not in used and not _on_hole(f, axes)], bb)
+        # engraved text and logos: many tiny shallow floors, marked rather than milled one by one
+        marks = [p for p in found if p["depth"] <= MARK_DEPTH and p["floor_area"] <= MARK_AREA]
+        out["pockets"] = [p for p in found if p not in marks]
+        if marks:
+            out["marking"] = {"depth": max(p["depth"] for p in marks), "floors": len(marks),
+                              "faces": [i for p in marks for i in p["faces"]]}
     out["outer_faces"] = [f["id"] for f in infos if f["type"] == "PLANE" and _on_bbox(f, bb)]
     out["chamfers"] = sum(1 for f in infos if f["type"] == "CONE" and not f.get("inward"))
     out["fillets"] = sum(1 for f in infos if f["type"] == "TORUS")
     return out
+
+
+def _coverage(cyls):
+    """Degrees of the full circle the faces cover, averaged over the length they span: a hole split in two halves is
+    360, the rounded corner of a pocket 90, the end of a slot 180."""
+    length, end = 0.0, -math.inf
+    for f in sorted(cyls, key=lambda f: f["t0"]):
+        length += max(0.0, f["t1"] - max(f["t0"], end))
+        end = max(end, f["t1"])
+    return sum(f["sweep"] * (f["t1"] - f["t0"]) for f in cyls) / length if length > 0 else 0.0
 
 
 def _hole(fs, infos):
@@ -226,6 +268,8 @@ def _hole(fs, infos):
     t0 = min(f["t0"] for f in fs)
     t1 = max(f["t1"] for f in fs)
     drill = [f for f in cyls if abs(f["radius"] - hole_r) < TOL]
+    if _coverage(drill) < 200:  # a corner radius or a slot end, not a hole (a hole breaking out of an edge stays)
+        return None
     big = [f for f in cyls if f["radius"] > hole_r + TOL]
     cones = [f for f in fs if f["type"] == "CONE"]
     ids = [f["id"] for f in fs]
@@ -292,7 +336,11 @@ def _group(holes, axis):
             else:
                 c = (sum(p[0] for p in g["centres"]) / g["count"], sum(p[1] for p in g["centres"]) / g["count"])
             rs = [math.dist(p, c) for p in g["centres"]]
-            if max(rs) - min(rs) < 0.01 and min(rs) > 0.1:
+            on_circle = max(rs) - min(rs) < 0.01 and min(rs) > 0.1
+            if on_circle and g["count"] == 4:  # the corners of any rectangle lie on a circle: a bolt circle is even
+                a = sorted(math.atan2(p[1] - c[1], p[0] - c[0]) for p in g["centres"])
+                on_circle = all(abs(y - x - math.pi / 2) < 0.01 for x, y in zip(a, a[1:]))
+            if on_circle:
                 g["pcd"] = _r(2 * sum(rs) / len(rs), 2)
         g["tap_drill_for"] = None if g["on_axis"] or g["through"] else TAP_DRILLS.get(g["dia"])
         out.append(g)
@@ -379,19 +427,19 @@ def _on_bbox(f, bb):
     return False
 
 
-def _open_along(shape, p, n, reach):
-    """True when nothing of the part lies along n from p: a floor a cutter can reach, not a wall facing a wall."""
-    steps = 24
-    for k in range(1, steps + 1):
-        t = 0.05 + (reach - 0.05) * k / steps
-        if shape.isInside(cq.Vector(p[0] + n[0] * t, p[1] + n[1] * t, p[2] + n[2] * t), 1e-4):
-            return False
-    return True
+def _open_along(caster, p, n, reach):
+    """True when nothing of the part lies along n from p: a floor a cutter can reach, not a wall facing a wall.
+    One ray per floor: testing points for being inside the solid takes minutes on parts with engraved text."""
+    ray = gp_Lin(gp_Pnt(*(p[i] + n[i] * 0.05 for i in range(3))), gp_Dir(*n))
+    caster.Perform(ray, 0.0, reach)
+    return caster.NbPnt() == 0
 
 
 def _pockets(shape, faces, infos, bb):
     """Milled floors inside the stock that a cutter can reach along their normal, each with the walls around it."""
     size = max(bb.xlen, bb.ylen, bb.zlen)
+    caster = IntCurvesFace_ShapeIntersector()
+    caster.Load(shape.wrapped, 1e-6)
     edges = {f["id"]: {hash(e) for e in faces[f["id"]].Edges()} for f in infos if f["type"] == "PLANE"}
     out = []
     for f in infos:
@@ -399,7 +447,7 @@ def _pockets(shape, faces, infos, bb):
             continue
         n = f["normal"]
         ax = max(range(3), key=lambda k: abs(n[k]))
-        if abs(abs(n[ax]) - 1) > 1e-3 or not _open_along(shape, f["point"], n, size):
+        if abs(abs(n[ax]) - 1) > 1e-3 or not _open_along(caster, f["point"], n, size):
             continue
         lo, hi = ((bb.xmin, bb.xmax), (bb.ymin, bb.ymax), (bb.zmin, bb.zmax))[ax]
         top = hi if n[ax] > 0 else lo

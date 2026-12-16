@@ -9,7 +9,7 @@ export interface FeedbackDraft { topic: string; field?: string; model_value?: Js
 
 const STATUS_TONE: Record<string, string> = {
   confirmed: 'good', 'on sheet': 'good', corrected: 'warn', ambiguous: 'warn', unverified: 'warn',
-  'not printed': 'bad', 'possibly missed': 'warn', 'dropped as a dimension': 'warn',
+  'not printed': 'bad', 'possibly missed': 'warn', 'dropped as a dimension': 'warn', 'reply cut off': 'warn',
 }
 const show = (v: Json) => (v === null || v === undefined ? '—' : typeof v === 'object' ? JSON.stringify(v) : String(v))
 
@@ -179,6 +179,11 @@ export function ReadPanel({ part, info, reading, onRead, onEdit, onFocusText, on
                 </div>
               </div>
             ) : ans === undefined ? <p className="muted small">Not read.</p> : <AnswerView kind={k} ans={ans} st={st} onFocusText={onFocusText} />}
+            {!edited && items.filter((it) => it.status === 'corrected').map((it, i) => (
+              <p key={i} className="small"><b>Corrected from the sheet:</b> the model wrote “{String(it.model)}”, the PDF prints “{String(it.sheet)}”</p>
+            ))}
+            {det?.cut_off && !edited && <p className="small warn-text">The model repeated itself and its reply was cut off: check this list against the sheet.</p>}
+            {det?.dropped?.length > 0 && !edited && <p className="small muted">Plain dimensions left out of the callouts: {det.dropped.join(', ')}</p>}
             {det?.missed?.length > 0 && <p className="small warn-text">Possibly missed on the sheet: {det.missed.join(', ')}</p>}
           </div>
         )
@@ -441,7 +446,7 @@ export function RfqPanel({ an, project }: { an: Analysis | null; project: Projec
   const rows: [string, Json][] = f ? [
     ['Quantities', f.quantities?.join(', ')], ['Annual volume', f.annual?.value],
     ['Material', f.material ? `${f.material.class || ''}${f.material.grades?.length ? ` (${f.material.grades.join(', ')})` : ''}` : null],
-    ['Treatments', f.treatments?.join(', ')], ['Delivery', f.delivery?.value], ['Quote due', f.quote_due?.value],
+    ['Treatments', (f.treatments || []).map((t: Json) => t.value ?? t).join(', ')], ['Delivery', f.delivery?.value], ['Quote due', f.quote_due?.value],
     ['Documents', (f.documents || []).map((d: Json) => d.value ?? d).join(', ')], ['Incoterm', f.incoterm?.value], ['Packaging', f.packaging?.value],
   ] : []
   return (

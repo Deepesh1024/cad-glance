@@ -1,7 +1,7 @@
 """Read one drawing: ingest, ask the model, check its answers against the sheet's own text."""
 import time
 
-from .text import parse_json
+from .text import parse_json, salvage_list
 
 from .ingest import load
 from .model import KINDS
@@ -18,7 +18,10 @@ def read(path, client, kinds=KINDS, page=1, snap=True, title_unverified="keep"):
     for kind in kinds:
         t0 = time.time()
         raw = client.ask(sheet.image, kind)
-        pred = parse_json(raw)
+        pred, cut_off = parse_json(raw), False
+        if pred is None and kind in ("read_dims", "read_callouts"):
+            pred = salvage_list(raw)
+            cut_off = pred is not None
         if pred is None:
             results[kind] = {"raw": raw, "answer": None, "model_answer": None, "items": [], "missed": [],
                              "seconds": round(time.time() - t0, 1), "error": "no JSON answer"}
@@ -32,7 +35,7 @@ def read(path, client, kinds=KINDS, page=1, snap=True, title_unverified="keep"):
         else:
             ans, items, missed = pred, [], []
         results[kind] = {"raw": raw, "model_answer": model_pred, "answer": ans, "items": items, "missed": missed,
-                         "dropped": dropped, "seconds": round(time.time() - t0, 1)}
+                         "dropped": dropped, "cut_off": cut_off, "seconds": round(time.time() - t0, 1)}
     counts = {}
     for r in results.values():
         for it in r["items"]:
@@ -42,6 +45,8 @@ def read(path, client, kinds=KINDS, page=1, snap=True, title_unverified="keep"):
                 "alternatives": []} for k, r in results.items() for s in r["missed"]]
     review += [{"question": k, "field": None, "model": s, "value": None, "status": "dropped as a dimension",
                 "sheet": None, "alternatives": []} for k, r in results.items() for s in r.get("dropped", [])]
+    review += [{"question": k, "field": None, "model": None, "value": None, "status": "reply cut off", "sheet": None,
+                "alternatives": []} for k, r in results.items() if r.get("cut_off")]
     return {"source": sheet.source, "page": sheet.page, "pages": sheet.pages,
             "text_source": "pdf" if sheet.has_text else "none (image input: answers not checked)",
             "snapped": use_text, "answers": {k: r["answer"] for k, r in results.items()},

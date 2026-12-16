@@ -50,6 +50,17 @@ def _bare(s):
     return n
 
 
+_DEPTH = "↓↧⏷▼▽"  # printed depth marks; the model sometimes answers ± for them, which turns a depth into a tolerance
+
+
+def _depth_key(s):
+    """The string with depth marks and ± made the same, so "±0.5" can be matched to the sheet's "↓0.5"."""
+    s = str(s)
+    for c in _DEPTH:
+        s = s.replace(c, "±")
+    return norm(s).replace("Ø", "")
+
+
 def _subs(a, b, cap):
     """Number of differing characters between equal-length strings; corrections only swap characters, so a
     string is never shortened or lengthened to fit the sheet."""
@@ -69,6 +80,11 @@ def _cap(n):
 
 class Index:
     def __init__(self, texts):
+        self.exact = {norm(t.text) for t in texts}
+        self.by_depth = {}
+        for t in texts:
+            if any(c in t.text for c in _DEPTH):
+                self.by_depth.setdefault(_depth_key(t.text), t)
         self.by_norm = {}  # keyed by the printed string with Ø removed: many CAD PDFs draw Ø as a shape, not text
         for t in texts:
             n = _bare(t.text)
@@ -97,6 +113,10 @@ class Index:
         n = _bare(s)
         if not n:
             return s, "unverified", None, []
+        if "±" in norm(s) and norm(s) not in self.exact:
+            t = self.by_depth.get(_depth_key(s))
+            if t is not None:  # the sheet prints a depth mark where the model wrote ±
+                return t.text, "corrected", t.text, []
         if n in self.by_norm:
             return s, "confirmed", self.by_norm[n].text, []
         m = _COUNT.match(n)

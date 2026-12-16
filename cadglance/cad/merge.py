@@ -42,7 +42,8 @@ def model_answers(feat):
              "cbore_depth": g["cbore"]["depth"] if g["cbore"] else None,
              "csk_dia": g["csink"]["dia"] if g["csink"] else None, "fit": None, "pcd": g["pcd"],
              "_faces": g["faces"], "_through_length": g["length"] if g["through"] else None,
-             "_centres": g["centres"], "_tap_drill_for": g["tap_drill_for"], "_on_axis": g["on_axis"]}
+             "_centres": g["centres"], "_tap_drill_for": g["tap_drill_for"], "_on_axis": g["on_axis"],
+             "_dir": g["dir"]}
         holes.append(h)
     out["extract_holes"] = holes
     return out
@@ -181,9 +182,11 @@ def combine(drawing, model):
             dd = _n(h.get("depth"))
             if dd and g_blind and g_blind < dd:
                 notes.append(f"thread depth {dd:g} on the drawing, drilled only {g_blind:g} in the model")
+            elif str(h.get("depth")).upper() == "THRU" and g_blind:
+                notes.append(f"read as THRU off the drawing, {g_blind:g} mm blind in the model")
         else:
             if str(h.get("depth")).upper() == "THRU" and g_blind is not None:
-                notes.append(f"THRU on the drawing, {g_blind:g} mm blind in the model")
+                notes.append(f"read as THRU off the drawing, {g_blind:g} mm blind in the model")
             elif _n(h.get("depth")) and g_blind is None:
                 notes.append(f"{_n(h.get('depth')):g} mm deep on the drawing, through in the model")
             elif _n(h.get("depth")) and g_blind and abs(_n(h.get("depth")) - g_blind) > 0.3:
