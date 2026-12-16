@@ -9,7 +9,7 @@ export interface FeedbackDraft { topic: string; field?: string; model_value?: Js
 
 const STATUS_TONE: Record<string, string> = {
   confirmed: 'good', 'on sheet': 'good', corrected: 'warn', ambiguous: 'warn', unverified: 'warn',
-  'not printed': 'bad', 'possibly missed': 'warn',
+  'not printed': 'bad', 'possibly missed': 'warn', 'dropped as a dimension': 'warn',
 }
 const show = (v: Json) => (v === null || v === undefined ? '—' : typeof v === 'object' ? JSON.stringify(v) : String(v))
 

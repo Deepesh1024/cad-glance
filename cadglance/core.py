@@ -5,7 +5,7 @@ from .text import parse_json
 
 from .ingest import load
 from .model import KINDS
-from .snap import Index, possibly_missed, snap_answer
+from .snap import Index, possibly_missed, snap_answer, split_plain_dims
 
 NEEDS_REVIEW = {"corrected", "ambiguous", "unverified", "not printed"}
 
@@ -23,13 +23,16 @@ def read(path, client, kinds=KINDS, page=1, snap=True, title_unverified="keep"):
             results[kind] = {"raw": raw, "answer": None, "model_answer": None, "items": [], "missed": [],
                              "seconds": round(time.time() - t0, 1), "error": "no JSON answer"}
             continue
+        model_pred, dropped = pred, []
+        if kind == "read_callouts":
+            pred, dropped = split_plain_dims(pred)
         if use_text:
             ans, items = snap_answer(kind, pred, index, title_unverified)
             missed = possibly_missed(kind, ans, index)
         else:
             ans, items, missed = pred, [], []
-        results[kind] = {"raw": raw, "model_answer": pred, "answer": ans, "items": items, "missed": missed,
-                         "seconds": round(time.time() - t0, 1)}
+        results[kind] = {"raw": raw, "model_answer": model_pred, "answer": ans, "items": items, "missed": missed,
+                         "dropped": dropped, "seconds": round(time.time() - t0, 1)}
     counts = {}
     for r in results.values():
         for it in r["items"]:
@@ -37,6 +40,8 @@ def read(path, client, kinds=KINDS, page=1, snap=True, title_unverified="keep"):
     review = [{"question": k, **it} for k, r in results.items() for it in r["items"] if it["status"] in NEEDS_REVIEW]
     review += [{"question": k, "field": None, "model": None, "value": s, "status": "possibly missed", "sheet": s,
                 "alternatives": []} for k, r in results.items() for s in r["missed"]]
+    review += [{"question": k, "field": None, "model": s, "value": None, "status": "dropped as a dimension",
+                "sheet": None, "alternatives": []} for k, r in results.items() for s in r.get("dropped", [])]
     return {"source": sheet.source, "page": sheet.page, "pages": sheet.pages,
             "text_source": "pdf" if sheet.has_text else "none (image input: answers not checked)",
             "snapped": use_text, "answers": {k: r["answer"] for k, r in results.items()},

@@ -26,6 +26,23 @@ _SPLIT = re.compile(r"[\s▼▽⊥▷↧⌴⌵Ø⌀∅φΦ±]+")
 _PREFIX = re.compile(r"^\s*(\d+\s*[xX×]\s*)?([Ø⌀∅±]\s*)?")
 
 
+_PD_NUM = r"[0-9]+(?:[.,][0-9]+)?|[.,][0-9]+"
+_PLAIN_DIM = re.compile(rf"^\s*R?\s*(?:{_PD_NUM})\s*(?:mm|in|\")?\s*(?:(?:±|\+/-|[+\-−])\s*(?:{_PD_NUM})\s*)?°?\s*$", re.I)
+
+
+def split_plain_dims(pred):
+    """A callouts answer split into (callouts, plain dimensions). On real drawings the model also lists bare
+    dimension values (".250", "70.4", "R5", "18.80 ±0.1"), which are not hole, thread, groove or chamfer callouts.
+    Strings with a diameter sign, thread, count, words or brackets are kept. On the DimBench-RFQ real and synthetic
+    sets this never removed a string that was in the answer key (vlm-drawing-rl, postprocess.py)."""
+    if not isinstance(pred, list):
+        return pred, []
+    keep, drop = [], []
+    for s in pred:
+        (drop if isinstance(s, str) and _PLAIN_DIM.match(s) else keep).append(s)
+    return keep, drop
+
+
 def _bare(s):
     n = norm(s)
     for c in _SYMBOLS:

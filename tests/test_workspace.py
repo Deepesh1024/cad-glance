@@ -192,3 +192,27 @@ def test_hosted_live_reading_jobs(monkeypatch):
     assert other.get(f"/api/jobs/{jid}").status_code == 404  # another browser can't see this job
     monkeypatch.delenv("CADGLANCE_HOSTED")
     importlib.reload(appmod)
+
+
+def test_plain_dims_dropped_from_callouts():
+    from cadglance.snap import split_plain_dims
+    keep, drop = split_plain_dims([".250", "70.4", "R5", "18.80 ±0.1", "12,5", "45°", "Ø6.35", "[0.250]",
+                                   "M6x1 THRU", "4X Ø5.5", "-.000", "1x45°", "Ø 5+0,2", "25 Places", None])
+    assert drop == [".250", "70.4", "R5", "18.80 ±0.1", "12,5", "45°"]
+    assert keep == ["Ø6.35", "[0.250]", "M6x1 THRU", "4X Ø5.5", "-.000", "1x45°", "Ø 5+0,2", "25 Places", None]
+    assert split_plain_dims({"not": "a list"}) == ({"not": "a list"}, [])
+
+
+def test_read_drops_plain_dims_and_lists_them_for_review():
+    from cadglance.core import read
+
+    class Fake:
+        def ask(self, image, kind):
+            return '<answer>["M6x1.0 THRU", ".250", "70.4"]</answer>' if kind == "read_callouts" else "<answer>{}</answer>"
+
+    out, _ = read(os.path.join(SAMPLES, IDS[0], "drawing.pdf"), Fake(), kinds=["read_callouts"])
+    d = out["details"]["read_callouts"]
+    assert d["model_answer"] == ["M6x1.0 THRU", ".250", "70.4"]
+    assert ".250" not in out["answers"]["read_callouts"] and "70.4" not in out["answers"]["read_callouts"]
+    assert d["dropped"] == [".250", "70.4"]
+    assert [r["model"] for r in out["review"] if r["status"] == "dropped as a dimension"] == [".250", "70.4"]
